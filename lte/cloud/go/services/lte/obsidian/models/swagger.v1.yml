@@ -1486,7 +1486,7 @@ paths:
         - $ref: './orc8r-swagger-common.yml#/parameters/gateway_id'
       responses:
         '200':
-          description: Component states reported by gnbd, sorted by container name
+          description: States reported by gnbd for the components in the gateway's gnb config, sorted by container name
           schema:
             $ref: '#/definitions/gnb_component_states'
         default:

@@ -14,6 +14,7 @@
 package handlers
 
 import (
+	"context"
 	"net/http"
 	"sort"
 
@@ -101,6 +102,9 @@ func updateGatewayGnbConfig(c echo.Context) error {
 
 // listGnbComponentStates returns the gnb_component states reported by the
 // gateway's own hardware ID, so other gateways' components never leak in.
+// States of components no longer in the gateway's gnb config are skipped:
+// Orc8r keeps a state until it is overwritten, so a removed component would
+// otherwise be listed forever with its last reported state.
 func listGnbComponentStates(c echo.Context) error {
 	networkID, gatewayID, nerr := obsidian.GetNetworkAndGatewayIDs(c)
 	if nerr != nil {
@@ -115,17 +119,28 @@ func listGnbComponentStates(c echo.Context) error {
 		return obsidian.MakeHTTPError(err, http.StatusInternalServerError)
 	}
 
+	ret := lte_models.GnbComponentStates{}
+	configured, err := configuredGnbContainerNames(reqCtx, networkID, gatewayID)
+	if err != nil {
+		return obsidian.MakeHTTPError(err, http.StatusInternalServerError)
+	}
+	if magmadGateway.PhysicalID == "" || len(configured) == 0 {
+		return c.JSON(http.StatusOK, ret)
+	}
+
 	states, err := state.SearchStates(reqCtx, networkID, []string{lte.GnbComponentStateType}, nil, nil, serdes.State)
 	if err != nil {
 		return obsidian.MakeHTTPError(err, http.StatusInternalServerError)
 	}
 
-	ret := lte_models.GnbComponentStates{}
 	for _, st := range states {
-		if magmadGateway.PhysicalID == "" || st.ReporterID != magmadGateway.PhysicalID {
+		if st.ReporterID != magmadGateway.PhysicalID {
 			continue
 		}
 		componentState := st.ReportedState.(*lte_models.GnbComponentState)
+		if !configured[swag.StringValue(componentState.ContainerName)] {
+			continue
+		}
 		componentState.TimeReported = st.TimeMs
 		ret = append(ret, componentState)
 	}
@@ -133,4 +148,21 @@ func listGnbComponentStates(c echo.Context) error {
 		return swag.StringValue(ret[i].ContainerName) < swag.StringValue(ret[j].ContainerName)
 	})
 	return c.JSON(http.StatusOK, ret)
+}
+
+func configuredGnbContainerNames(ctx context.Context, networkID, gatewayID string) (map[string]bool, error) {
+	config, err := configurator.LoadEntityConfig(ctx, networkID, lte.GnbGatewayEntityType, gatewayID, serdes.Entity)
+	if err == merrors.ErrNotFound {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	names := map[string]bool{}
+	if gnbConfig, ok := config.(*lte_models.GatewayGnbConfigs); ok && gnbConfig != nil {
+		for _, component := range gnbConfig.Components {
+			names[swag.StringValue(component.ContainerName)] = true
+		}
+	}
+	return names, nil
 }
