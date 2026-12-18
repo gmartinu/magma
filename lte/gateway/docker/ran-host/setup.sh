@@ -40,8 +40,9 @@ new_uuid() {
 cp "$ORC8R_CERTS/rootCA.pem" .ran-host/certs/rootCA.pem
 [[ -s .ran-host/certs/gw_challenge.key ]] ||
   openssl ecparam -name secp384r1 -genkey -noout -out .ran-host/certs/gw_challenge.key
+# MSYS_NO_PATHCONV keeps Git Bash on Windows from turning -subj into a file path.
 [[ -s .ran-host/certs/controller.crt ]] ||
-  openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj /CN=control_proxy.local \
+  MSYS_NO_PATHCONV=1 openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj /CN=control_proxy.local \
     -keyout .ran-host/certs/controller.key -out .ran-host/certs/controller.crt 2>/dev/null
 HWID=$(cat .ran-host/snowflake)
 KEY=$(openssl ec -in .ran-host/certs/gw_challenge.key -pubout -outform DER 2>/dev/null | base64 | tr -d '\n')
