@@ -70,3 +70,32 @@ func TestGatewayNonEpsConfigs_ValidateModel(t *testing.T) {
 		}
 	}
 }
+
+func TestGatewayGnbConfigs_ValidateModel(t *testing.T) {
+	component := func(name, role string) *GnbComponentConfig {
+		return &GnbComponentConfig{ContainerName: swag.String(name), Role: swag.String(role)}
+	}
+	testCases := []struct {
+		name          string
+		cfg           *GatewayGnbConfigs
+		expectedError string
+	}{
+		{name: "empty list", cfg: &GatewayGnbConfigs{Components: []*GnbComponentConfig{}}},
+		{name: "valid", cfg: &GatewayGnbConfigs{Components: []*GnbComponentConfig{component("ocudu-cu", "cu"), component("ocudu_du.1", "du")}}},
+		{name: "missing components", cfg: &GatewayGnbConfigs{}, expectedError: "components in body is required"},
+		{name: "null component", cfg: &GatewayGnbConfigs{Components: []*GnbComponentConfig{nil}}, expectedError: "gnb component must not be null"},
+		{name: "duplicate name", cfg: &GatewayGnbConfigs{Components: []*GnbComponentConfig{component("ocudu-cu", "cu"), component("ocudu-cu", "du")}}, expectedError: `duplicate gnb component container_name "ocudu-cu"`},
+		{name: "invalid name", cfg: &GatewayGnbConfigs{Components: []*GnbComponentConfig{component("-cu", "cu")}}, expectedError: "container_name"},
+		{name: "empty role", cfg: &GatewayGnbConfigs{Components: []*GnbComponentConfig{component("ocudu-cu", "")}}, expectedError: "role"},
+	}
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			err := tc.cfg.ValidateModel(context.Background())
+			if tc.expectedError == "" {
+				assert.NoError(t, err)
+			} else {
+				assert.ErrorContains(t, err, tc.expectedError)
+			}
+		})
+	}
+}
