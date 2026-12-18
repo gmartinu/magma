@@ -72,6 +72,14 @@ magma-gen-meta:
       filename: cellular_gateway_pool_records_swaggergen.go
     - go-struct-name: NetworkNGCConfigs
       filename: network_ngc_configs_swaggergen.go
+    - go-struct-name: GatewayGnbConfigs
+      filename: gateway_gnb_configs_swaggergen.go
+    - go-struct-name: GnbComponentConfig
+      filename: gnb_component_config_swaggergen.go
+    - go-struct-name: GnbComponentState
+      filename: gnb_component_state_swaggergen.go
+    - go-struct-name: GnbComponentStates
+      filename: gnb_component_states_swaggergen.go
 
 info:
   title: LTE Network Management
@@ -1431,6 +1439,56 @@ paths:
       responses:
         '204':
           description: Success
+        default:
+          $ref: './orc8r-swagger-common.yml#/responses/UnexpectedError'
+
+  /lte/{network_id}/gateways/{gateway_id}/gnb:
+    get:
+      summary: Get the gNB components the gateway's gnbd service watches
+      tags:
+        - LTE Gateways
+      parameters:
+        - $ref: './orc8r-swagger-common.yml#/parameters/network_id'
+        - $ref: './orc8r-swagger-common.yml#/parameters/gateway_id'
+      responses:
+        '200':
+          description: gNB configuration of the gateway
+          schema:
+            $ref: '#/definitions/gateway_gnb_configs'
+        default:
+          $ref: './orc8r-swagger-common.yml#/responses/UnexpectedError'
+    put:
+      summary: Set the gNB components the gateway's gnbd service watches
+      tags:
+        - LTE Gateways
+      parameters:
+        - $ref: './orc8r-swagger-common.yml#/parameters/network_id'
+        - $ref: './orc8r-swagger-common.yml#/parameters/gateway_id'
+        - name: config
+          in: body
+          description: New gNB configuration
+          required: true
+          schema:
+            $ref: '#/definitions/gateway_gnb_configs'
+      responses:
+        '204':
+          description: Success
+        default:
+          $ref: './orc8r-swagger-common.yml#/responses/UnexpectedError'
+
+  /lte/{network_id}/gateways/{gateway_id}/gnb/components:
+    get:
+      summary: Get the last reported state of the gateway's gNB components
+      tags:
+        - LTE Gateways
+      parameters:
+        - $ref: './orc8r-swagger-common.yml#/parameters/network_id'
+        - $ref: './orc8r-swagger-common.yml#/parameters/gateway_id'
+      responses:
+        '200':
+          description: Component states reported by gnbd, sorted by container name
+          schema:
+            $ref: '#/definitions/gnb_component_states'
         default:
           $ref: './orc8r-swagger-common.yml#/responses/UnexpectedError'
 
@@ -2819,3 +2877,71 @@ definitions:
         format: uint64
         type: integer
         x-nullable: false
+
+  gateway_gnb_configs:
+    type: object
+    description: gNB components (OCUDU containers) that gnbd watches on a RAN host gateway
+    required:
+      - components
+    properties:
+      components:
+        type: array
+        items:
+          $ref: '#/definitions/gnb_component_config'
+
+  gnb_component_config:
+    type: object
+    required:
+      - container_name
+      - role
+    properties:
+      container_name:
+        description: Docker container name of the component
+        type: string
+        pattern: '^[a-zA-Z0-9][a-zA-Z0-9_.-]*$'
+        maxLength: 128
+        example: ocudu-cu
+      role:
+        description: Role of the component in the gNB
+        type: string
+        minLength: 1
+        example: cu
+
+  gnb_component_state:
+    type: object
+    description: Container state of one gNB component, as reported by gnbd
+    required:
+      - container_name
+      - role
+      - state
+    properties:
+      container_name:
+        type: string
+        example: ocudu-cu
+      role:
+        type: string
+        example: cu
+      container_id:
+        type: string
+      image:
+        type: string
+      state:
+        description: Docker container state, or "missing" when no container has the configured name
+        type: string
+        example: running
+      exit_code:
+        type: integer
+        format: int64
+      restart_count:
+        type: integer
+        format: int64
+      started_at:
+        type: string
+      time_reported:
+        type: integer
+        format: uint64
+
+  gnb_component_states:
+    type: array
+    items:
+      $ref: '#/definitions/gnb_component_state'
