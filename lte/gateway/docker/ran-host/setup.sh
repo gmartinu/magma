@@ -80,6 +80,10 @@ ensure "gateway $GATEWAY ($HWID)" "/networks/$NETWORK/gateways/$GATEWAY" "/netwo
   "id": "'"$GATEWAY"'", "name": "RAN host", "description": "ran-host compose", "tier": "default",
   "device": {"hardware_id": "'"$HWID"'", "key": {"key_type": "SOFTWARE_ECDSA_SHA256", "key": "'"$KEY"'"}},
   "magmad": {"autoupgrade_enabled": false, "autoupgrade_poll_interval": 300, "checkin_interval": 15, "checkin_timeout": 10}}'
+# A gateway left registered from an earlier .ran-host/ would make check-in fail
+# silently with this run's new identity.
+[[ $(api GET "/networks/$NETWORK/gateways/$GATEWAY/device") == 200 ]] && grep -q "\"$HWID\"" "$RESPONSE" || {
+  echo "gateway $GATEWAY is registered with another hardware ID; delete it or set GATEWAY"; exit 1; }
 
 components=""
 IFS=',' read -ra pairs <<< "$GNB_COMPONENTS"
