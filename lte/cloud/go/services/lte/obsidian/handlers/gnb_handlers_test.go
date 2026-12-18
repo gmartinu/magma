@@ -173,7 +173,7 @@ func TestListGnbComponentStates(t *testing.T) {
 		ContainerID: "abc", Image: "ocudu:dev", StartedAt: "2026-12-18T10:00:00Z",
 	}
 	otherGateway := &lteModels.GnbComponentState{
-		ContainerName: swag.String("other-cu"), Role: swag.String("cu"), State: swag.String("missing"),
+		ContainerName: swag.String("ocudu-cu"), Role: swag.String("cu"), State: swag.String("missing"),
 	}
 	reportGnbComponentStates(t, "hw1", du, cu)
 	reportGnbComponentStates(t, "hw2", otherGateway)
@@ -230,7 +230,7 @@ func reportGnbComponentStates(t *testing.T, hardwareID string, componentStates .
 		assert.NoError(t, err)
 		states = append(states, &protos.State{
 			Type:     lte.GnbComponentStateType,
-			DeviceID: swag.StringValue(componentState.ContainerName),
+			DeviceID: hardwareID + "/" + swag.StringValue(componentState.ContainerName),
 			Value:    serialized,
 		})
 	}
