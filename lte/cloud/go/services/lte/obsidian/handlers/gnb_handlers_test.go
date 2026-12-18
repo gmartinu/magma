@@ -162,6 +162,16 @@ func TestListGnbComponentStates(t *testing.T) {
 	list("missing", 404, nil)
 	list("g1", 200, lteModels.GnbComponentStates{})
 
+	for _, gatewayID := range []string{"g1", "g2"} {
+		_, err = configurator.CreateEntity(context.Background(), "n1", configurator.NetworkEntity{
+			Type: lte.GnbGatewayEntityType, Key: gatewayID,
+			Config: &lteModels.GatewayGnbConfigs{Components: []*lteModels.GnbComponentConfig{
+				newGnbComponent("ocudu-cu", "cu"), newGnbComponent("ocudu-du", "du"),
+			}},
+		}, serdes.Entity)
+		assert.NoError(t, err)
+	}
+
 	clock.SetAndFreezeClock(t, time.Unix(1000000, 0))
 	defer clock.UnfreezeClock(t)
 	du := &lteModels.GnbComponentState{
@@ -175,7 +185,10 @@ func TestListGnbComponentStates(t *testing.T) {
 	otherGateway := &lteModels.GnbComponentState{
 		ContainerName: swag.String("ocudu-cu"), Role: swag.String("cu"), State: swag.String("missing"),
 	}
-	reportGnbComponentStates(t, "hw1", du, cu)
+	removedFromConfig := &lteModels.GnbComponentState{
+		ContainerName: swag.String("ocudu-old"), Role: swag.String("du"), State: swag.String("running"),
+	}
+	reportGnbComponentStates(t, "hw1", du, cu, removedFromConfig)
 	reportGnbComponentStates(t, "hw2", otherGateway)
 
 	timeReported := uint64(time.Unix(1000000, 0).UnixNano() / int64(time.Millisecond))
