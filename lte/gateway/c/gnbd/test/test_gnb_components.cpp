@@ -13,6 +13,8 @@
 #include <gtest/gtest.h>
 #include <lte/protos/mconfig/mconfigs.pb.h>
 
+#include <cstdio>
+#include <fstream>
 #include <memory>
 #include <string>
 #include <vector>
@@ -50,14 +52,14 @@ TEST(GnbComponentsTest, ReportsRunningAndMissingComponents) {
                  R"([{"Id":"abc123","Names":["/ocudu-cu"]}])");
   server.respond("/containers/ocudu-cu/json", 200, RUNNING_CU);
   GnbComponents components(std::make_shared<DockerClient>(server.socket_path()),
-                           {{"ocudu-cu", "cu"}, {"ocudu-du", "du"}});
+                           {{"ocudu-cu", "cu"}, {"ocudu-du", "du"}}, "hw1");
 
   auto states = components.get_operational_states();
   ASSERT_EQ(2u, states.size());
 
   auto cu = states.front();
   EXPECT_EQ("gnb_component", cu["type"]);
-  EXPECT_EQ("ocudu-cu", cu["device_id"]);
+  EXPECT_EQ("hw1/ocudu-cu", cu["device_id"]);
   auto cu_value = nlohmann::json::parse(cu["value"]);
   EXPECT_EQ(nlohmann::json({{"container_name", "ocudu-cu"},
                             {"role", "cu"},
@@ -70,7 +72,7 @@ TEST(GnbComponentsTest, ReportsRunningAndMissingComponents) {
             cu_value);
 
   auto du = states.back();
-  EXPECT_EQ("ocudu-du", du["device_id"]);
+  EXPECT_EQ("hw1/ocudu-du", du["device_id"]);
   EXPECT_EQ(nlohmann::json({{"container_name", "ocudu-du"},
                             {"role", "du"},
                             {"state", "missing"}}),
@@ -98,7 +100,7 @@ TEST(GnbComponentsTest, InspectErrorReportsUnknown) {
                  R"([{"Id":"abc123","Names":["/ocudu-cu"]}])");
   server.respond("/containers/ocudu-cu/json", 500, R"({"message":"boom"})");
   GnbComponents components(std::make_shared<DockerClient>(server.socket_path()),
-                           {{"ocudu-cu", "cu"}});
+                           {{"ocudu-cu", "cu"}}, "hw1");
 
   auto states = components.collect();
   ASSERT_EQ(1u, states.size());
@@ -108,7 +110,7 @@ TEST(GnbComponentsTest, InspectErrorReportsUnknown) {
 TEST(GnbComponentsTest, UnreachableDockerReportsUnknown) {
   GnbComponents components(
       std::make_shared<DockerClient>("/tmp/gnbd_test_no_such_dir/docker.sock"),
-      {{"ocudu-cu", "cu"}, {"ocudu-du", "du"}});
+      {{"ocudu-cu", "cu"}, {"ocudu-du", "du"}}, "hw1");
 
   auto states = components.collect();
   ASSERT_EQ(2u, states.size());
@@ -119,7 +121,7 @@ TEST(GnbComponentsTest, UnreachableDockerReportsUnknown) {
 TEST(GnbComponentsTest, NoComponentsReportsNothing) {
   GnbComponents components(
       std::make_shared<DockerClient>("/tmp/gnbd_test_no_such_dir/docker.sock"),
-      {});
+      {}, "hw1");
   EXPECT_TRUE(components.get_operational_states().empty());
 }
 
@@ -133,6 +135,14 @@ TEST(GnbComponentsTest, ComponentsFromMconfig) {
   ASSERT_EQ(1u, components.size());
   EXPECT_EQ("ocudu-cu", components[0].container_name);
   EXPECT_EQ("cu", components[0].role);
+}
+
+TEST(GnbComponentsTest, ReadHardwareIdTrimsTrailingWhitespace) {
+  std::string path = testing::TempDir() + "gnbd_test_snowflake";
+  std::ofstream(path) << "4b4f6d2c-hw\n";
+  EXPECT_EQ("4b4f6d2c-hw", read_hardware_id(path));
+  std::remove(path.c_str());
+  EXPECT_EQ("", read_hardware_id(path));
 }
 
 }  // namespace lte
