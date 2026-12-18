@@ -14,8 +14,11 @@ Build both images from this branch:
 
 ```bash
 cd $MAGMA_ROOT/lte/gateway/docker
-docker compose --compatibility build gateway_python gateway_c
+docker compose --compatibility --profile ovs build gateway_python gateway_c
 ```
+
+The `ovs` profile is needed only so the AGW compose file validates
+(`pipelined` depends on `gateway_ovs`); it does not build the OVS image.
 
 Then point `AGW_PYTHON_IMAGE` and `AGW_C_IMAGE` at the built tags (the
 defaults are `agw_gateway_python:latest` and `agw_gateway_c:latest`).
