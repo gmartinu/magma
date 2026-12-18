@@ -1,0 +1,18 @@
+{
+  "configs_by_key": {
+    "magmad": {
+      "@type": "type.googleapis.com/magma.mconfig.MagmaD",
+      "logLevel": "INFO",
+      "checkinInterval": 60,
+      "checkinTimeout": 10,
+      "autoupgradeEnabled": false,
+      "autoupgradePollInterval": 300,
+      "package_version": "0.0.0-0"
+    },
+    "gnbd": {
+      "@type": "type.googleapis.com/magma.mconfig.GnbD",
+      "logLevel": "INFO",
+      "components": []
+    }
+  }
+}

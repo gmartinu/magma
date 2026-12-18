@@ -67,18 +67,35 @@ func (s *builderServicer) Build(ctx context.Context, request *builder_protos.Bui
 		glog.V(4).Infof("LTE mconfig not build (conversion error EntityGraph cast failed) '%v' for gateway: %s", err, request.GatewayId)
 		return nil, err
 	}
+	// gnbd runs on RAN host gateways, which have no cellular config, so its
+	// mconfig is built before the cellular checks below can return early.
+	gnbdConfig, err := getGnbDConfig(graph, request.GatewayId)
+	if err != nil {
+		return nil, err
+	}
+	gnbdOnly := func() (*builder_protos.BuildResponse, error) {
+		if gnbdConfig == nil {
+			return ret, nil
+		}
+		ret.ConfigsByKey, err = mconfig.MarshalConfigs(map[string]proto.Message{"gnbd": gnbdConfig})
+		if err != nil {
+			return nil, err
+		}
+		return ret, nil
+	}
+
 	// Only build mconfig if cellular network and gateway configs exist
 	inwConfig, found := network.Configs[lte.CellularNetworkConfigType]
 	if !found || inwConfig == nil {
 		glog.V(4).Infof("LTE mconfig not build for %s: CellularNetworkConfigType not found", request.GatewayId)
-		return ret, nil
+		return gnbdOnly()
 	}
 	cellularNwConfig := inwConfig.(*lte_models.NetworkCellularConfigs)
 
 	cellGW, err := graph.GetEntity(lte.CellularGatewayEntityType, request.GatewayId)
 	if err == merrors.ErrNotFound {
 		glog.V(4).Infof("LTE mconfig not build for %s: CellularGatewayEntityType not found in graph", request.GatewayId)
-		return ret, nil
+		return gnbdOnly()
 	}
 	if err != nil {
 		return nil, err
@@ -86,7 +103,7 @@ func (s *builderServicer) Build(ctx context.Context, request *builder_protos.Bui
 
 	if cellGW.Config == nil {
 		glog.V(4).Infof("LTE mconfig not build for %s: CellularGatewayEntityType.Config is nill", request.GatewayId)
-		return ret, nil
+		return gnbdOnly()
 	}
 	cellularGwConfig := cellGW.Config.(*lte_models.GatewayCellularConfigs)
 
@@ -237,12 +254,37 @@ func (s *builderServicer) Build(ctx context.Context, request *builder_protos.Bui
 			LogLevel: protos.LogLevel_INFO,
 		},
 	}
+	if gnbdConfig != nil {
+		vals["gnbd"] = gnbdConfig
+	}
 
 	ret.ConfigsByKey, err = mconfig.MarshalConfigs(vals)
 	if err != nil {
 		return nil, err
 	}
 
+	return ret, nil
+}
+
+func getGnbDConfig(graph configurator.EntityGraph, gatewayID string) (*lte_mconfig.GnbD, error) {
+	gnbGW, err := graph.GetEntity(lte.GnbGatewayEntityType, gatewayID)
+	if err == merrors.ErrNotFound {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	ret := &lte_mconfig.GnbD{LogLevel: protos.LogLevel_INFO}
+	gnbConfig, ok := gnbGW.Config.(*lte_models.GatewayGnbConfigs)
+	if !ok || gnbConfig == nil {
+		return ret, nil
+	}
+	for _, component := range gnbConfig.Components {
+		ret.Components = append(ret.Components, &lte_mconfig.GnbD_Component{
+			ContainerName: swag.StringValue(component.ContainerName),
+			Role:          swag.StringValue(component.Role),
+		})
+	}
 	return ret, nil
 }
 

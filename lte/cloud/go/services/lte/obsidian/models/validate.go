@@ -413,6 +413,28 @@ func (m *EnodebState) ValidateModel(context.Context) error {
 	return m.Validate(strfmt.Default)
 }
 
+func (m *GatewayGnbConfigs) ValidateModel(context.Context) error {
+	if err := m.Validate(strfmt.Default); err != nil {
+		return err
+	}
+	seen := map[string]bool{}
+	for _, component := range m.Components {
+		if component == nil {
+			return errors.New("gnb component must not be null")
+		}
+		name := swag.StringValue(component.ContainerName)
+		if seen[name] {
+			return fmt.Errorf("duplicate gnb component container_name %q", name)
+		}
+		seen[name] = true
+	}
+	return nil
+}
+
+func (m *GnbComponentState) ValidateModel(context.Context) error {
+	return m.Validate(strfmt.Default)
+}
+
 func (m *Apn) ValidateModel(context.Context) error {
 	return m.Validate(strfmt.Default)
 }

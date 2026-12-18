@@ -480,6 +480,18 @@ message ConnectionD {
 }
 
 //------------------------------------------------------------------------------
+// GnbD configs
+//------------------------------------------------------------------------------
+message GnbD {
+    message Component {
+        string container_name = 1;
+        string role = 2;
+    }
+    orc8r.LogLevel log_level = 1;
+    repeated Component components = 2;
+}
+
+//------------------------------------------------------------------------------
 // LIAgentD configs
 //------------------------------------------------------------------------------
 message LIAgentD {

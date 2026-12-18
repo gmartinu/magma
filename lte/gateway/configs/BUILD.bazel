@@ -41,6 +41,7 @@ pkg_files(
     srcs = [
         ":control_proxy.yml",
         ":ctraced.yml",
+        ":gnbd.yml",
         ":directoryd.yml",
         ":dnsd.yml",
         ":dnsmasq.conf",

@@ -521,7 +521,7 @@ func (x AgwD_LogLevel) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use AgwD_LogLevel.Descriptor instead.
 func (AgwD_LogLevel) EnumDescriptor() ([]byte, []int) {
-	return file_lte_protos_mconfig_mconfigs_proto_rawDescGZIP(), []int{20, 0}
+	return file_lte_protos_mconfig_mconfigs_proto_rawDescGZIP(), []int{21, 0}
 }
 
 // --------------------------------------------------------------------------
@@ -2200,6 +2200,64 @@ func (x *ConnectionD) GetLogLevel() protos.LogLevel {
 }
 
 // ------------------------------------------------------------------------------
+// GnbD configs
+// ------------------------------------------------------------------------------
+type GnbD struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	LogLevel   protos.LogLevel   `protobuf:"varint,1,opt,name=log_level,json=logLevel,proto3,enum=magma.orc8r.LogLevel" json:"log_level,omitempty"`
+	Components []*GnbD_Component `protobuf:"bytes,2,rep,name=components,proto3" json:"components,omitempty"`
+}
+
+func (x *GnbD) Reset() {
+	*x = GnbD{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[16]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GnbD) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GnbD) ProtoMessage() {}
+
+func (x *GnbD) ProtoReflect() protoreflect.Message {
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[16]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GnbD.ProtoReflect.Descriptor instead.
+func (*GnbD) Descriptor() ([]byte, []int) {
+	return file_lte_protos_mconfig_mconfigs_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *GnbD) GetLogLevel() protos.LogLevel {
+	if x != nil {
+		return x.LogLevel
+	}
+	return protos.LogLevel(0)
+}
+
+func (x *GnbD) GetComponents() []*GnbD_Component {
+	if x != nil {
+		return x.Components
+	}
+	return nil
+}
+
+// ------------------------------------------------------------------------------
 // LIAgentD configs
 // ------------------------------------------------------------------------------
 type LIAgentD struct {
@@ -2214,7 +2272,7 @@ type LIAgentD struct {
 func (x *LIAgentD) Reset() {
 	*x = LIAgentD{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[16]
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[17]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2227,7 +2285,7 @@ func (x *LIAgentD) String() string {
 func (*LIAgentD) ProtoMessage() {}
 
 func (x *LIAgentD) ProtoReflect() protoreflect.Message {
-	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[16]
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[17]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2240,7 +2298,7 @@ func (x *LIAgentD) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LIAgentD.ProtoReflect.Descriptor instead.
 func (*LIAgentD) Descriptor() ([]byte, []int) {
-	return file_lte_protos_mconfig_mconfigs_proto_rawDescGZIP(), []int{16}
+	return file_lte_protos_mconfig_mconfigs_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *LIAgentD) GetLogLevel() protos.LogLevel {
@@ -2273,7 +2331,7 @@ type NProbeTask struct {
 func (x *NProbeTask) Reset() {
 	*x = NProbeTask{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[17]
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[18]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2286,7 +2344,7 @@ func (x *NProbeTask) String() string {
 func (*NProbeTask) ProtoMessage() {}
 
 func (x *NProbeTask) ProtoReflect() protoreflect.Message {
-	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[17]
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[18]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2299,7 +2357,7 @@ func (x *NProbeTask) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NProbeTask.ProtoReflect.Descriptor instead.
 func (*NProbeTask) Descriptor() ([]byte, []int) {
-	return file_lte_protos_mconfig_mconfigs_proto_rawDescGZIP(), []int{17}
+	return file_lte_protos_mconfig_mconfigs_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *NProbeTask) GetTaskId() string {
@@ -2362,7 +2420,7 @@ type DnsD struct {
 func (x *DnsD) Reset() {
 	*x = DnsD{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[18]
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[19]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2375,7 +2433,7 @@ func (x *DnsD) String() string {
 func (*DnsD) ProtoMessage() {}
 
 func (x *DnsD) ProtoReflect() protoreflect.Message {
-	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[18]
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[19]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2388,7 +2446,7 @@ func (x *DnsD) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DnsD.ProtoReflect.Descriptor instead.
 func (*DnsD) Descriptor() ([]byte, []int) {
-	return file_lte_protos_mconfig_mconfigs_proto_rawDescGZIP(), []int{18}
+	return file_lte_protos_mconfig_mconfigs_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *DnsD) GetLogLevel() protos.LogLevel {
@@ -2440,7 +2498,7 @@ type GatewayDNSConfigRecordsItems struct {
 func (x *GatewayDNSConfigRecordsItems) Reset() {
 	*x = GatewayDNSConfigRecordsItems{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[19]
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[20]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2453,7 +2511,7 @@ func (x *GatewayDNSConfigRecordsItems) String() string {
 func (*GatewayDNSConfigRecordsItems) ProtoMessage() {}
 
 func (x *GatewayDNSConfigRecordsItems) ProtoReflect() protoreflect.Message {
-	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[19]
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[20]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2466,7 +2524,7 @@ func (x *GatewayDNSConfigRecordsItems) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GatewayDNSConfigRecordsItems.ProtoReflect.Descriptor instead.
 func (*GatewayDNSConfigRecordsItems) Descriptor() ([]byte, []int) {
-	return file_lte_protos_mconfig_mconfigs_proto_rawDescGZIP(), []int{19}
+	return file_lte_protos_mconfig_mconfigs_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *GatewayDNSConfigRecordsItems) GetARecord() []string {
@@ -2519,7 +2577,7 @@ type AgwD struct {
 func (x *AgwD) Reset() {
 	*x = AgwD{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[20]
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[21]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2532,7 +2590,7 @@ func (x *AgwD) String() string {
 func (*AgwD) ProtoMessage() {}
 
 func (x *AgwD) ProtoReflect() protoreflect.Message {
-	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[20]
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[21]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2545,7 +2603,7 @@ func (x *AgwD) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgwD.ProtoReflect.Descriptor instead.
 func (*AgwD) Descriptor() ([]byte, []int) {
-	return file_lte_protos_mconfig_mconfigs_proto_rawDescGZIP(), []int{20}
+	return file_lte_protos_mconfig_mconfigs_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *AgwD) GetLogLevel() AgwD_LogLevel {
@@ -2604,7 +2662,7 @@ type SctpD struct {
 func (x *SctpD) Reset() {
 	*x = SctpD{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[21]
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[22]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2617,7 +2675,7 @@ func (x *SctpD) String() string {
 func (*SctpD) ProtoMessage() {}
 
 func (x *SctpD) ProtoReflect() protoreflect.Message {
-	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[21]
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[22]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2630,7 +2688,7 @@ func (x *SctpD) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SctpD.ProtoReflect.Descriptor instead.
 func (*SctpD) Descriptor() ([]byte, []int) {
-	return file_lte_protos_mconfig_mconfigs_proto_rawDescGZIP(), []int{21}
+	return file_lte_protos_mconfig_mconfigs_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *SctpD) GetLogLevel() protos.LogLevel {
@@ -2652,7 +2710,7 @@ type EnodebD_FDDConfig struct {
 func (x *EnodebD_FDDConfig) Reset() {
 	*x = EnodebD_FDDConfig{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[22]
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[23]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2665,7 +2723,7 @@ func (x *EnodebD_FDDConfig) String() string {
 func (*EnodebD_FDDConfig) ProtoMessage() {}
 
 func (x *EnodebD_FDDConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[22]
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[23]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2710,7 +2768,7 @@ type EnodebD_TDDConfig struct {
 func (x *EnodebD_TDDConfig) Reset() {
 	*x = EnodebD_TDDConfig{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[23]
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[24]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2723,7 +2781,7 @@ func (x *EnodebD_TDDConfig) String() string {
 func (*EnodebD_TDDConfig) ProtoMessage() {}
 
 func (x *EnodebD_TDDConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[23]
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[24]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2782,7 +2840,7 @@ type EnodebD_EnodebConfig struct {
 func (x *EnodebD_EnodebConfig) Reset() {
 	*x = EnodebD_EnodebConfig{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[24]
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[25]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2795,7 +2853,7 @@ func (x *EnodebD_EnodebConfig) String() string {
 func (*EnodebD_EnodebConfig) ProtoMessage() {}
 
 func (x *EnodebD_EnodebConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[24]
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[25]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2893,7 +2951,7 @@ type PipelineD_AllowedGrePeer struct {
 func (x *PipelineD_AllowedGrePeer) Reset() {
 	*x = PipelineD_AllowedGrePeer{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[26]
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[27]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2906,7 +2964,7 @@ func (x *PipelineD_AllowedGrePeer) String() string {
 func (*PipelineD_AllowedGrePeer) ProtoMessage() {}
 
 func (x *PipelineD_AllowedGrePeer) ProtoReflect() protoreflect.Message {
-	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[26]
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[27]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2948,7 +3006,7 @@ type PipelineD_IPDRExportDst struct {
 func (x *PipelineD_IPDRExportDst) Reset() {
 	*x = PipelineD_IPDRExportDst{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[27]
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[28]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2961,7 +3019,7 @@ func (x *PipelineD_IPDRExportDst) String() string {
 func (*PipelineD_IPDRExportDst) ProtoMessage() {}
 
 func (x *PipelineD_IPDRExportDst) ProtoReflect() protoreflect.Message {
-	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[27]
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[28]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3006,7 +3064,7 @@ type PipelineD_LiUes struct {
 func (x *PipelineD_LiUes) Reset() {
 	*x = PipelineD_LiUes{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[28]
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[29]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -3019,7 +3077,7 @@ func (x *PipelineD_LiUes) String() string {
 func (*PipelineD_LiUes) ProtoMessage() {}
 
 func (x *PipelineD_LiUes) ProtoReflect() protoreflect.Message {
-	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[28]
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[29]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3090,7 +3148,7 @@ type PipelineD_HEConfig struct {
 func (x *PipelineD_HEConfig) Reset() {
 	*x = PipelineD_HEConfig{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[29]
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[30]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -3103,7 +3161,7 @@ func (x *PipelineD_HEConfig) String() string {
 func (*PipelineD_HEConfig) ProtoMessage() {}
 
 func (x *PipelineD_HEConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[29]
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[30]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3180,7 +3238,7 @@ type MME_ApnCorrectionMap struct {
 func (x *MME_ApnCorrectionMap) Reset() {
 	*x = MME_ApnCorrectionMap{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[30]
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[31]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -3193,7 +3251,7 @@ func (x *MME_ApnCorrectionMap) String() string {
 func (*MME_ApnCorrectionMap) ProtoMessage() {}
 
 func (x *MME_ApnCorrectionMap) ProtoReflect() protoreflect.Message {
-	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[30]
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[31]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3236,7 +3294,7 @@ type MME_PlmnConfig struct {
 func (x *MME_PlmnConfig) Reset() {
 	*x = MME_PlmnConfig{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[31]
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[32]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -3249,7 +3307,7 @@ func (x *MME_PlmnConfig) String() string {
 func (*MME_PlmnConfig) ProtoMessage() {}
 
 func (x *MME_PlmnConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[31]
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[32]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3290,7 +3348,7 @@ type MME_TacList struct {
 func (x *MME_TacList) Reset() {
 	*x = MME_TacList{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[32]
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[33]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -3303,7 +3361,7 @@ func (x *MME_TacList) String() string {
 func (*MME_TacList) ProtoMessage() {}
 
 func (x *MME_TacList) ProtoReflect() protoreflect.Message {
-	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[32]
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[33]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3339,7 +3397,7 @@ type MME_ImeiConfig struct {
 func (x *MME_ImeiConfig) Reset() {
 	*x = MME_ImeiConfig{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[34]
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[35]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -3352,7 +3410,7 @@ func (x *MME_ImeiConfig) String() string {
 func (*MME_ImeiConfig) ProtoMessage() {}
 
 func (x *MME_ImeiConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[34]
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[35]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3396,7 +3454,7 @@ type SubscriberDB_SubscriptionProfile struct {
 func (x *SubscriberDB_SubscriptionProfile) Reset() {
 	*x = SubscriberDB_SubscriptionProfile{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[35]
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[36]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -3409,7 +3467,7 @@ func (x *SubscriberDB_SubscriptionProfile) String() string {
 func (*SubscriberDB_SubscriptionProfile) ProtoMessage() {}
 
 func (x *SubscriberDB_SubscriptionProfile) ProtoReflect() protoreflect.Message {
-	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[35]
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[36]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3437,6 +3495,61 @@ func (x *SubscriberDB_SubscriptionProfile) GetMaxDlBitRate() uint64 {
 		return x.MaxDlBitRate
 	}
 	return 0
+}
+
+type GnbD_Component struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	ContainerName string `protobuf:"bytes,1,opt,name=container_name,json=containerName,proto3" json:"container_name,omitempty"`
+	Role          string `protobuf:"bytes,2,opt,name=role,proto3" json:"role,omitempty"`
+}
+
+func (x *GnbD_Component) Reset() {
+	*x = GnbD_Component{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[38]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GnbD_Component) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GnbD_Component) ProtoMessage() {}
+
+func (x *GnbD_Component) ProtoReflect() protoreflect.Message {
+	mi := &file_lte_protos_mconfig_mconfigs_proto_msgTypes[38]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GnbD_Component.ProtoReflect.Descriptor instead.
+func (*GnbD_Component) Descriptor() ([]byte, []int) {
+	return file_lte_protos_mconfig_mconfigs_proto_rawDescGZIP(), []int{16, 0}
+}
+
+func (x *GnbD_Component) GetContainerName() string {
+	if x != nil {
+		return x.ContainerName
+	}
+	return ""
+}
+
+func (x *GnbD_Component) GetRole() string {
+	if x != nil {
+		return x.Role
+	}
+	return ""
 }
 
 var File_lte_protos_mconfig_mconfigs_proto protoreflect.FileDescriptor
@@ -3960,88 +4073,100 @@ var file_lte_protos_mconfig_mconfigs_proto_rawDesc = []byte{
 	0x74, 0x69, 0x6f, 0x6e, 0x44, 0x12, 0x32, 0x0a, 0x09, 0x6c, 0x6f, 0x67, 0x5f, 0x6c, 0x65, 0x76,
 	0x65, 0x6c, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x15, 0x2e, 0x6d, 0x61, 0x67, 0x6d, 0x61,
 	0x2e, 0x6f, 0x72, 0x63, 0x38, 0x72, 0x2e, 0x4c, 0x6f, 0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x52,
-	0x08, 0x6c, 0x6f, 0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x22, 0x7c, 0x0a, 0x08, 0x4c, 0x49, 0x41,
-	0x67, 0x65, 0x6e, 0x74, 0x44, 0x12, 0x32, 0x0a, 0x09, 0x6c, 0x6f, 0x67, 0x5f, 0x6c, 0x65, 0x76,
-	0x65, 0x6c, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x15, 0x2e, 0x6d, 0x61, 0x67, 0x6d, 0x61,
-	0x2e, 0x6f, 0x72, 0x63, 0x38, 0x72, 0x2e, 0x4c, 0x6f, 0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x52,
-	0x08, 0x6c, 0x6f, 0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x12, 0x3c, 0x0a, 0x0c, 0x6e, 0x70, 0x72,
-	0x6f, 0x62, 0x65, 0x5f, 0x74, 0x61, 0x73, 0x6b, 0x73, 0x18, 0x02, 0x20, 0x03, 0x28, 0x0b, 0x32,
-	0x19, 0x2e, 0x6d, 0x61, 0x67, 0x6d, 0x61, 0x2e, 0x6d, 0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x2e,
-	0x4e, 0x50, 0x72, 0x6f, 0x62, 0x65, 0x54, 0x61, 0x73, 0x6b, 0x52, 0x0b, 0x6e, 0x70, 0x72, 0x6f,
-	0x62, 0x65, 0x54, 0x61, 0x73, 0x6b, 0x73, 0x22, 0xcc, 0x01, 0x0a, 0x0a, 0x4e, 0x50, 0x72, 0x6f,
-	0x62, 0x65, 0x54, 0x61, 0x73, 0x6b, 0x12, 0x17, 0x0a, 0x07, 0x74, 0x61, 0x73, 0x6b, 0x5f, 0x69,
-	0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x06, 0x74, 0x61, 0x73, 0x6b, 0x49, 0x64, 0x12,
-	0x1b, 0x0a, 0x09, 0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x5f, 0x69, 0x64, 0x18, 0x02, 0x20, 0x01,
-	0x28, 0x09, 0x52, 0x08, 0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x49, 0x64, 0x12, 0x1f, 0x0a, 0x0b,
-	0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x5f, 0x74, 0x79, 0x70, 0x65, 0x18, 0x03, 0x20, 0x01, 0x28,
-	0x09, 0x52, 0x0a, 0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x54, 0x79, 0x70, 0x65, 0x12, 0x23, 0x0a,
-	0x0d, 0x64, 0x65, 0x6c, 0x69, 0x76, 0x65, 0x72, 0x79, 0x5f, 0x74, 0x79, 0x70, 0x65, 0x18, 0x04,
-	0x20, 0x01, 0x28, 0x09, 0x52, 0x0c, 0x64, 0x65, 0x6c, 0x69, 0x76, 0x65, 0x72, 0x79, 0x54, 0x79,
-	0x70, 0x65, 0x12, 0x25, 0x0a, 0x0e, 0x63, 0x6f, 0x72, 0x72, 0x65, 0x6c, 0x61, 0x74, 0x69, 0x6f,
-	0x6e, 0x5f, 0x69, 0x64, 0x18, 0x05, 0x20, 0x01, 0x28, 0x04, 0x52, 0x0d, 0x63, 0x6f, 0x72, 0x72,
-	0x65, 0x6c, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x49, 0x64, 0x12, 0x1b, 0x0a, 0x09, 0x64, 0x6f, 0x6d,
-	0x61, 0x69, 0x6e, 0x5f, 0x69, 0x64, 0x18, 0x06, 0x20, 0x01, 0x28, 0x09, 0x52, 0x08, 0x64, 0x6f,
-	0x6d, 0x61, 0x69, 0x6e, 0x49, 0x64, 0x22, 0xf4, 0x01, 0x0a, 0x04, 0x44, 0x6e, 0x73, 0x44, 0x12,
-	0x32, 0x0a, 0x09, 0x6c, 0x6f, 0x67, 0x5f, 0x6c, 0x65, 0x76, 0x65, 0x6c, 0x18, 0x01, 0x20, 0x01,
-	0x28, 0x0e, 0x32, 0x15, 0x2e, 0x6d, 0x61, 0x67, 0x6d, 0x61, 0x2e, 0x6f, 0x72, 0x63, 0x38, 0x72,
-	0x2e, 0x4c, 0x6f, 0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x52, 0x08, 0x6c, 0x6f, 0x67, 0x4c, 0x65,
-	0x76, 0x65, 0x6c, 0x12, 0x25, 0x0a, 0x0e, 0x65, 0x6e, 0x61, 0x62, 0x6c, 0x65, 0x5f, 0x63, 0x61,
-	0x63, 0x68, 0x69, 0x6e, 0x67, 0x18, 0x02, 0x20, 0x01, 0x28, 0x08, 0x52, 0x0d, 0x65, 0x6e, 0x61,
-	0x62, 0x6c, 0x65, 0x43, 0x61, 0x63, 0x68, 0x69, 0x6e, 0x67, 0x12, 0x1a, 0x0a, 0x08, 0x6c, 0x6f,
-	0x63, 0x61, 0x6c, 0x54, 0x54, 0x4c, 0x18, 0x03, 0x20, 0x01, 0x28, 0x05, 0x52, 0x08, 0x6c, 0x6f,
-	0x63, 0x61, 0x6c, 0x54, 0x54, 0x4c, 0x12, 0x45, 0x0a, 0x07, 0x72, 0x65, 0x63, 0x6f, 0x72, 0x64,
-	0x73, 0x18, 0x04, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x2b, 0x2e, 0x6d, 0x61, 0x67, 0x6d, 0x61, 0x2e,
-	0x6d, 0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x2e, 0x47, 0x61, 0x74, 0x65, 0x77, 0x61, 0x79, 0x44,
-	0x4e, 0x53, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x73, 0x49,
-	0x74, 0x65, 0x6d, 0x73, 0x52, 0x07, 0x72, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x73, 0x12, 0x2e, 0x0a,
-	0x13, 0x64, 0x68, 0x63, 0x70, 0x5f, 0x73, 0x65, 0x72, 0x76, 0x65, 0x72, 0x5f, 0x65, 0x6e, 0x61,
-	0x62, 0x6c, 0x65, 0x64, 0x18, 0x05, 0x20, 0x01, 0x28, 0x08, 0x52, 0x11, 0x64, 0x68, 0x63, 0x70,
-	0x53, 0x65, 0x72, 0x76, 0x65, 0x72, 0x45, 0x6e, 0x61, 0x62, 0x6c, 0x65, 0x64, 0x22, 0x95, 0x01,
-	0x0a, 0x1c, 0x47, 0x61, 0x74, 0x65, 0x77, 0x61, 0x79, 0x44, 0x4e, 0x53, 0x43, 0x6f, 0x6e, 0x66,
-	0x69, 0x67, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x73, 0x49, 0x74, 0x65, 0x6d, 0x73, 0x12, 0x19,
-	0x0a, 0x08, 0x61, 0x5f, 0x72, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x18, 0x01, 0x20, 0x03, 0x28, 0x09,
-	0x52, 0x07, 0x61, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x12, 0x1f, 0x0a, 0x0b, 0x61, 0x61, 0x61,
-	0x61, 0x5f, 0x72, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x18, 0x02, 0x20, 0x03, 0x28, 0x09, 0x52, 0x0a,
-	0x61, 0x61, 0x61, 0x61, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x12, 0x21, 0x0a, 0x0c, 0x63, 0x6e,
-	0x61, 0x6d, 0x65, 0x5f, 0x72, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x18, 0x03, 0x20, 0x03, 0x28, 0x09,
-	0x52, 0x0b, 0x63, 0x6e, 0x61, 0x6d, 0x65, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x12, 0x16, 0x0a,
-	0x06, 0x64, 0x6f, 0x6d, 0x61, 0x69, 0x6e, 0x18, 0x04, 0x20, 0x01, 0x28, 0x09, 0x52, 0x06, 0x64,
-	0x6f, 0x6d, 0x61, 0x69, 0x6e, 0x22, 0xc3, 0x03, 0x0a, 0x04, 0x41, 0x67, 0x77, 0x44, 0x12, 0x39,
-	0x0a, 0x09, 0x6c, 0x6f, 0x67, 0x5f, 0x6c, 0x65, 0x76, 0x65, 0x6c, 0x18, 0x01, 0x20, 0x01, 0x28,
-	0x0e, 0x32, 0x1c, 0x2e, 0x6d, 0x61, 0x67, 0x6d, 0x61, 0x2e, 0x6d, 0x63, 0x6f, 0x6e, 0x66, 0x69,
-	0x67, 0x2e, 0x41, 0x67, 0x77, 0x44, 0x2e, 0x4c, 0x6f, 0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x52,
-	0x08, 0x6c, 0x6f, 0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x12, 0x45, 0x0a, 0x1f, 0x73, 0x63, 0x74,
-	0x70, 0x64, 0x5f, 0x64, 0x6f, 0x77, 0x6e, 0x73, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x5f, 0x73, 0x65,
-	0x72, 0x76, 0x69, 0x63, 0x65, 0x5f, 0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x18, 0x02, 0x20, 0x01,
-	0x28, 0x09, 0x52, 0x1c, 0x73, 0x63, 0x74, 0x70, 0x64, 0x44, 0x6f, 0x77, 0x6e, 0x73, 0x74, 0x72,
-	0x65, 0x61, 0x6d, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74,
-	0x12, 0x41, 0x0a, 0x1d, 0x73, 0x63, 0x74, 0x70, 0x64, 0x5f, 0x75, 0x70, 0x73, 0x74, 0x72, 0x65,
-	0x61, 0x6d, 0x5f, 0x73, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x5f, 0x74, 0x61, 0x72, 0x67, 0x65,
-	0x74, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x1a, 0x73, 0x63, 0x74, 0x70, 0x64, 0x55, 0x70,
-	0x73, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x54, 0x61, 0x72,
-	0x67, 0x65, 0x74, 0x12, 0x4c, 0x0a, 0x23, 0x6d, 0x6d, 0x65, 0x5f, 0x73, 0x63, 0x74, 0x70, 0x64,
-	0x5f, 0x64, 0x6f, 0x77, 0x6e, 0x73, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x5f, 0x73, 0x65, 0x72, 0x76,
-	0x69, 0x63, 0x65, 0x5f, 0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x18, 0x04, 0x20, 0x01, 0x28, 0x09,
-	0x52, 0x1f, 0x6d, 0x6d, 0x65, 0x53, 0x63, 0x74, 0x70, 0x64, 0x44, 0x6f, 0x77, 0x6e, 0x73, 0x74,
-	0x72, 0x65, 0x61, 0x6d, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65,
-	0x74, 0x12, 0x48, 0x0a, 0x21, 0x6d, 0x6d, 0x65, 0x5f, 0x73, 0x63, 0x74, 0x70, 0x64, 0x5f, 0x75,
-	0x70, 0x73, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x5f, 0x73, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x5f,
-	0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x18, 0x05, 0x20, 0x01, 0x28, 0x09, 0x52, 0x1d, 0x6d, 0x6d,
-	0x65, 0x53, 0x63, 0x74, 0x70, 0x64, 0x55, 0x70, 0x73, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x53, 0x65,
-	0x72, 0x76, 0x69, 0x63, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74, 0x12, 0x1d, 0x0a, 0x0a, 0x73,
-	0x65, 0x6e, 0x74, 0x72, 0x79, 0x5f, 0x64, 0x73, 0x6e, 0x18, 0x06, 0x20, 0x01, 0x28, 0x09, 0x52,
-	0x09, 0x73, 0x65, 0x6e, 0x74, 0x72, 0x79, 0x44, 0x73, 0x6e, 0x22, 0x3f, 0x0a, 0x08, 0x4c, 0x6f,
-	0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x12, 0x09, 0x0a, 0x05, 0x55, 0x4e, 0x53, 0x45, 0x54, 0x10,
-	0x00, 0x12, 0x09, 0x0a, 0x05, 0x44, 0x45, 0x42, 0x55, 0x47, 0x10, 0x01, 0x12, 0x08, 0x0a, 0x04,
-	0x49, 0x4e, 0x46, 0x4f, 0x10, 0x02, 0x12, 0x08, 0x0a, 0x04, 0x57, 0x41, 0x52, 0x4e, 0x10, 0x03,
-	0x12, 0x09, 0x0a, 0x05, 0x45, 0x52, 0x52, 0x4f, 0x52, 0x10, 0x04, 0x22, 0x3b, 0x0a, 0x05, 0x53,
-	0x63, 0x74, 0x70, 0x44, 0x12, 0x32, 0x0a, 0x09, 0x6c, 0x6f, 0x67, 0x5f, 0x6c, 0x65, 0x76, 0x65,
-	0x6c, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x15, 0x2e, 0x6d, 0x61, 0x67, 0x6d, 0x61, 0x2e,
-	0x6f, 0x72, 0x63, 0x38, 0x72, 0x2e, 0x4c, 0x6f, 0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x52, 0x08,
-	0x6c, 0x6f, 0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x42, 0x23, 0x5a, 0x21, 0x6d, 0x61, 0x67, 0x6d,
-	0x61, 0x2f, 0x6c, 0x74, 0x65, 0x2f, 0x63, 0x6c, 0x6f, 0x75, 0x64, 0x2f, 0x67, 0x6f, 0x2f, 0x70,
-	0x72, 0x6f, 0x74, 0x6f, 0x73, 0x2f, 0x6d, 0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x62, 0x06, 0x70,
-	0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x08, 0x6c, 0x6f, 0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x22, 0xc1, 0x01, 0x0a, 0x04, 0x47, 0x6e,
+	0x62, 0x44, 0x12, 0x32, 0x0a, 0x09, 0x6c, 0x6f, 0x67, 0x5f, 0x6c, 0x65, 0x76, 0x65, 0x6c, 0x18,
+	0x01, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x15, 0x2e, 0x6d, 0x61, 0x67, 0x6d, 0x61, 0x2e, 0x6f, 0x72,
+	0x63, 0x38, 0x72, 0x2e, 0x4c, 0x6f, 0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x52, 0x08, 0x6c, 0x6f,
+	0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x12, 0x3d, 0x0a, 0x0a, 0x63, 0x6f, 0x6d, 0x70, 0x6f, 0x6e,
+	0x65, 0x6e, 0x74, 0x73, 0x18, 0x02, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x1d, 0x2e, 0x6d, 0x61, 0x67,
+	0x6d, 0x61, 0x2e, 0x6d, 0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x2e, 0x47, 0x6e, 0x62, 0x44, 0x2e,
+	0x43, 0x6f, 0x6d, 0x70, 0x6f, 0x6e, 0x65, 0x6e, 0x74, 0x52, 0x0a, 0x63, 0x6f, 0x6d, 0x70, 0x6f,
+	0x6e, 0x65, 0x6e, 0x74, 0x73, 0x1a, 0x46, 0x0a, 0x09, 0x43, 0x6f, 0x6d, 0x70, 0x6f, 0x6e, 0x65,
+	0x6e, 0x74, 0x12, 0x25, 0x0a, 0x0e, 0x63, 0x6f, 0x6e, 0x74, 0x61, 0x69, 0x6e, 0x65, 0x72, 0x5f,
+	0x6e, 0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0d, 0x63, 0x6f, 0x6e, 0x74,
+	0x61, 0x69, 0x6e, 0x65, 0x72, 0x4e, 0x61, 0x6d, 0x65, 0x12, 0x12, 0x0a, 0x04, 0x72, 0x6f, 0x6c,
+	0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x72, 0x6f, 0x6c, 0x65, 0x22, 0x7c, 0x0a,
+	0x08, 0x4c, 0x49, 0x41, 0x67, 0x65, 0x6e, 0x74, 0x44, 0x12, 0x32, 0x0a, 0x09, 0x6c, 0x6f, 0x67,
+	0x5f, 0x6c, 0x65, 0x76, 0x65, 0x6c, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x15, 0x2e, 0x6d,
+	0x61, 0x67, 0x6d, 0x61, 0x2e, 0x6f, 0x72, 0x63, 0x38, 0x72, 0x2e, 0x4c, 0x6f, 0x67, 0x4c, 0x65,
+	0x76, 0x65, 0x6c, 0x52, 0x08, 0x6c, 0x6f, 0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x12, 0x3c, 0x0a,
+	0x0c, 0x6e, 0x70, 0x72, 0x6f, 0x62, 0x65, 0x5f, 0x74, 0x61, 0x73, 0x6b, 0x73, 0x18, 0x02, 0x20,
+	0x03, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x6d, 0x61, 0x67, 0x6d, 0x61, 0x2e, 0x6d, 0x63, 0x6f, 0x6e,
+	0x66, 0x69, 0x67, 0x2e, 0x4e, 0x50, 0x72, 0x6f, 0x62, 0x65, 0x54, 0x61, 0x73, 0x6b, 0x52, 0x0b,
+	0x6e, 0x70, 0x72, 0x6f, 0x62, 0x65, 0x54, 0x61, 0x73, 0x6b, 0x73, 0x22, 0xcc, 0x01, 0x0a, 0x0a,
+	0x4e, 0x50, 0x72, 0x6f, 0x62, 0x65, 0x54, 0x61, 0x73, 0x6b, 0x12, 0x17, 0x0a, 0x07, 0x74, 0x61,
+	0x73, 0x6b, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x06, 0x74, 0x61, 0x73,
+	0x6b, 0x49, 0x64, 0x12, 0x1b, 0x0a, 0x09, 0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x5f, 0x69, 0x64,
+	0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x08, 0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x49, 0x64,
+	0x12, 0x1f, 0x0a, 0x0b, 0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x5f, 0x74, 0x79, 0x70, 0x65, 0x18,
+	0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0a, 0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x54, 0x79, 0x70,
+	0x65, 0x12, 0x23, 0x0a, 0x0d, 0x64, 0x65, 0x6c, 0x69, 0x76, 0x65, 0x72, 0x79, 0x5f, 0x74, 0x79,
+	0x70, 0x65, 0x18, 0x04, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0c, 0x64, 0x65, 0x6c, 0x69, 0x76, 0x65,
+	0x72, 0x79, 0x54, 0x79, 0x70, 0x65, 0x12, 0x25, 0x0a, 0x0e, 0x63, 0x6f, 0x72, 0x72, 0x65, 0x6c,
+	0x61, 0x74, 0x69, 0x6f, 0x6e, 0x5f, 0x69, 0x64, 0x18, 0x05, 0x20, 0x01, 0x28, 0x04, 0x52, 0x0d,
+	0x63, 0x6f, 0x72, 0x72, 0x65, 0x6c, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x49, 0x64, 0x12, 0x1b, 0x0a,
+	0x09, 0x64, 0x6f, 0x6d, 0x61, 0x69, 0x6e, 0x5f, 0x69, 0x64, 0x18, 0x06, 0x20, 0x01, 0x28, 0x09,
+	0x52, 0x08, 0x64, 0x6f, 0x6d, 0x61, 0x69, 0x6e, 0x49, 0x64, 0x22, 0xf4, 0x01, 0x0a, 0x04, 0x44,
+	0x6e, 0x73, 0x44, 0x12, 0x32, 0x0a, 0x09, 0x6c, 0x6f, 0x67, 0x5f, 0x6c, 0x65, 0x76, 0x65, 0x6c,
+	0x18, 0x01, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x15, 0x2e, 0x6d, 0x61, 0x67, 0x6d, 0x61, 0x2e, 0x6f,
+	0x72, 0x63, 0x38, 0x72, 0x2e, 0x4c, 0x6f, 0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x52, 0x08, 0x6c,
+	0x6f, 0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x12, 0x25, 0x0a, 0x0e, 0x65, 0x6e, 0x61, 0x62, 0x6c,
+	0x65, 0x5f, 0x63, 0x61, 0x63, 0x68, 0x69, 0x6e, 0x67, 0x18, 0x02, 0x20, 0x01, 0x28, 0x08, 0x52,
+	0x0d, 0x65, 0x6e, 0x61, 0x62, 0x6c, 0x65, 0x43, 0x61, 0x63, 0x68, 0x69, 0x6e, 0x67, 0x12, 0x1a,
+	0x0a, 0x08, 0x6c, 0x6f, 0x63, 0x61, 0x6c, 0x54, 0x54, 0x4c, 0x18, 0x03, 0x20, 0x01, 0x28, 0x05,
+	0x52, 0x08, 0x6c, 0x6f, 0x63, 0x61, 0x6c, 0x54, 0x54, 0x4c, 0x12, 0x45, 0x0a, 0x07, 0x72, 0x65,
+	0x63, 0x6f, 0x72, 0x64, 0x73, 0x18, 0x04, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x2b, 0x2e, 0x6d, 0x61,
+	0x67, 0x6d, 0x61, 0x2e, 0x6d, 0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x2e, 0x47, 0x61, 0x74, 0x65,
+	0x77, 0x61, 0x79, 0x44, 0x4e, 0x53, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x52, 0x65, 0x63, 0x6f,
+	0x72, 0x64, 0x73, 0x49, 0x74, 0x65, 0x6d, 0x73, 0x52, 0x07, 0x72, 0x65, 0x63, 0x6f, 0x72, 0x64,
+	0x73, 0x12, 0x2e, 0x0a, 0x13, 0x64, 0x68, 0x63, 0x70, 0x5f, 0x73, 0x65, 0x72, 0x76, 0x65, 0x72,
+	0x5f, 0x65, 0x6e, 0x61, 0x62, 0x6c, 0x65, 0x64, 0x18, 0x05, 0x20, 0x01, 0x28, 0x08, 0x52, 0x11,
+	0x64, 0x68, 0x63, 0x70, 0x53, 0x65, 0x72, 0x76, 0x65, 0x72, 0x45, 0x6e, 0x61, 0x62, 0x6c, 0x65,
+	0x64, 0x22, 0x95, 0x01, 0x0a, 0x1c, 0x47, 0x61, 0x74, 0x65, 0x77, 0x61, 0x79, 0x44, 0x4e, 0x53,
+	0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x73, 0x49, 0x74, 0x65,
+	0x6d, 0x73, 0x12, 0x19, 0x0a, 0x08, 0x61, 0x5f, 0x72, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x18, 0x01,
+	0x20, 0x03, 0x28, 0x09, 0x52, 0x07, 0x61, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x12, 0x1f, 0x0a,
+	0x0b, 0x61, 0x61, 0x61, 0x61, 0x5f, 0x72, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x18, 0x02, 0x20, 0x03,
+	0x28, 0x09, 0x52, 0x0a, 0x61, 0x61, 0x61, 0x61, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x12, 0x21,
+	0x0a, 0x0c, 0x63, 0x6e, 0x61, 0x6d, 0x65, 0x5f, 0x72, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x18, 0x03,
+	0x20, 0x03, 0x28, 0x09, 0x52, 0x0b, 0x63, 0x6e, 0x61, 0x6d, 0x65, 0x52, 0x65, 0x63, 0x6f, 0x72,
+	0x64, 0x12, 0x16, 0x0a, 0x06, 0x64, 0x6f, 0x6d, 0x61, 0x69, 0x6e, 0x18, 0x04, 0x20, 0x01, 0x28,
+	0x09, 0x52, 0x06, 0x64, 0x6f, 0x6d, 0x61, 0x69, 0x6e, 0x22, 0xc3, 0x03, 0x0a, 0x04, 0x41, 0x67,
+	0x77, 0x44, 0x12, 0x39, 0x0a, 0x09, 0x6c, 0x6f, 0x67, 0x5f, 0x6c, 0x65, 0x76, 0x65, 0x6c, 0x18,
+	0x01, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x1c, 0x2e, 0x6d, 0x61, 0x67, 0x6d, 0x61, 0x2e, 0x6d, 0x63,
+	0x6f, 0x6e, 0x66, 0x69, 0x67, 0x2e, 0x41, 0x67, 0x77, 0x44, 0x2e, 0x4c, 0x6f, 0x67, 0x4c, 0x65,
+	0x76, 0x65, 0x6c, 0x52, 0x08, 0x6c, 0x6f, 0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x12, 0x45, 0x0a,
+	0x1f, 0x73, 0x63, 0x74, 0x70, 0x64, 0x5f, 0x64, 0x6f, 0x77, 0x6e, 0x73, 0x74, 0x72, 0x65, 0x61,
+	0x6d, 0x5f, 0x73, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x5f, 0x74, 0x61, 0x72, 0x67, 0x65, 0x74,
+	0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x1c, 0x73, 0x63, 0x74, 0x70, 0x64, 0x44, 0x6f, 0x77,
+	0x6e, 0x73, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x54, 0x61,
+	0x72, 0x67, 0x65, 0x74, 0x12, 0x41, 0x0a, 0x1d, 0x73, 0x63, 0x74, 0x70, 0x64, 0x5f, 0x75, 0x70,
+	0x73, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x5f, 0x73, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x5f, 0x74,
+	0x61, 0x72, 0x67, 0x65, 0x74, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x1a, 0x73, 0x63, 0x74,
+	0x70, 0x64, 0x55, 0x70, 0x73, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63,
+	0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74, 0x12, 0x4c, 0x0a, 0x23, 0x6d, 0x6d, 0x65, 0x5f, 0x73,
+	0x63, 0x74, 0x70, 0x64, 0x5f, 0x64, 0x6f, 0x77, 0x6e, 0x73, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x5f,
+	0x73, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x5f, 0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x18, 0x04,
+	0x20, 0x01, 0x28, 0x09, 0x52, 0x1f, 0x6d, 0x6d, 0x65, 0x53, 0x63, 0x74, 0x70, 0x64, 0x44, 0x6f,
+	0x77, 0x6e, 0x73, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x54,
+	0x61, 0x72, 0x67, 0x65, 0x74, 0x12, 0x48, 0x0a, 0x21, 0x6d, 0x6d, 0x65, 0x5f, 0x73, 0x63, 0x74,
+	0x70, 0x64, 0x5f, 0x75, 0x70, 0x73, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x5f, 0x73, 0x65, 0x72, 0x76,
+	0x69, 0x63, 0x65, 0x5f, 0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x18, 0x05, 0x20, 0x01, 0x28, 0x09,
+	0x52, 0x1d, 0x6d, 0x6d, 0x65, 0x53, 0x63, 0x74, 0x70, 0x64, 0x55, 0x70, 0x73, 0x74, 0x72, 0x65,
+	0x61, 0x6d, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x54, 0x61, 0x72, 0x67, 0x65, 0x74, 0x12,
+	0x1d, 0x0a, 0x0a, 0x73, 0x65, 0x6e, 0x74, 0x72, 0x79, 0x5f, 0x64, 0x73, 0x6e, 0x18, 0x06, 0x20,
+	0x01, 0x28, 0x09, 0x52, 0x09, 0x73, 0x65, 0x6e, 0x74, 0x72, 0x79, 0x44, 0x73, 0x6e, 0x22, 0x3f,
+	0x0a, 0x08, 0x4c, 0x6f, 0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x12, 0x09, 0x0a, 0x05, 0x55, 0x4e,
+	0x53, 0x45, 0x54, 0x10, 0x00, 0x12, 0x09, 0x0a, 0x05, 0x44, 0x45, 0x42, 0x55, 0x47, 0x10, 0x01,
+	0x12, 0x08, 0x0a, 0x04, 0x49, 0x4e, 0x46, 0x4f, 0x10, 0x02, 0x12, 0x08, 0x0a, 0x04, 0x57, 0x41,
+	0x52, 0x4e, 0x10, 0x03, 0x12, 0x09, 0x0a, 0x05, 0x45, 0x52, 0x52, 0x4f, 0x52, 0x10, 0x04, 0x22,
+	0x3b, 0x0a, 0x05, 0x53, 0x63, 0x74, 0x70, 0x44, 0x12, 0x32, 0x0a, 0x09, 0x6c, 0x6f, 0x67, 0x5f,
+	0x6c, 0x65, 0x76, 0x65, 0x6c, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x15, 0x2e, 0x6d, 0x61,
+	0x67, 0x6d, 0x61, 0x2e, 0x6f, 0x72, 0x63, 0x38, 0x72, 0x2e, 0x4c, 0x6f, 0x67, 0x4c, 0x65, 0x76,
+	0x65, 0x6c, 0x52, 0x08, 0x6c, 0x6f, 0x67, 0x4c, 0x65, 0x76, 0x65, 0x6c, 0x42, 0x23, 0x5a, 0x21,
+	0x6d, 0x61, 0x67, 0x6d, 0x61, 0x2f, 0x6c, 0x74, 0x65, 0x2f, 0x63, 0x6c, 0x6f, 0x75, 0x64, 0x2f,
+	0x67, 0x6f, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x73, 0x2f, 0x6d, 0x63, 0x6f, 0x6e, 0x66, 0x69,
+	0x67, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -4057,7 +4182,7 @@ func file_lte_protos_mconfig_mconfigs_proto_rawDescGZIP() []byte {
 }
 
 var file_lte_protos_mconfig_mconfigs_proto_enumTypes = make([]protoimpl.EnumInfo, 10)
-var file_lte_protos_mconfig_mconfigs_proto_msgTypes = make([]protoimpl.MessageInfo, 37)
+var file_lte_protos_mconfig_mconfigs_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
 var file_lte_protos_mconfig_mconfigs_proto_goTypes = []interface{}{
 	(EnodebD_CSFBRat)(0),                        // 0: magma.mconfig.EnodebD.CSFBRat
 	(PipelineD_NetworkServices)(0),              // 1: magma.mconfig.PipelineD.NetworkServices
@@ -4085,82 +4210,86 @@ var file_lte_protos_mconfig_mconfigs_proto_goTypes = []interface{}{
 	(*MonitorD)(nil),                            // 23: magma.mconfig.MonitorD
 	(*DPID)(nil),                                // 24: magma.mconfig.DPID
 	(*ConnectionD)(nil),                         // 25: magma.mconfig.ConnectionD
-	(*LIAgentD)(nil),                            // 26: magma.mconfig.LIAgentD
-	(*NProbeTask)(nil),                          // 27: magma.mconfig.NProbeTask
-	(*DnsD)(nil),                                // 28: magma.mconfig.DnsD
-	(*GatewayDNSConfigRecordsItems)(nil),        // 29: magma.mconfig.GatewayDNSConfigRecordsItems
-	(*AgwD)(nil),                                // 30: magma.mconfig.AgwD
-	(*SctpD)(nil),                               // 31: magma.mconfig.SctpD
-	(*EnodebD_FDDConfig)(nil),                   // 32: magma.mconfig.EnodebD.FDDConfig
-	(*EnodebD_TDDConfig)(nil),                   // 33: magma.mconfig.EnodebD.TDDConfig
-	(*EnodebD_EnodebConfig)(nil),                // 34: magma.mconfig.EnodebD.EnodebConfig
-	nil,                                         // 35: magma.mconfig.EnodebD.EnbConfigsBySerialEntry
-	(*PipelineD_AllowedGrePeer)(nil),            // 36: magma.mconfig.PipelineD.AllowedGrePeer
-	(*PipelineD_IPDRExportDst)(nil),             // 37: magma.mconfig.PipelineD.IPDRExportDst
-	(*PipelineD_LiUes)(nil),                     // 38: magma.mconfig.PipelineD.LiUes
-	(*PipelineD_HEConfig)(nil),                  // 39: magma.mconfig.PipelineD.HEConfig
-	(*MME_ApnCorrectionMap)(nil),                // 40: magma.mconfig.MME.ApnCorrectionMap
-	(*MME_PlmnConfig)(nil),                      // 41: magma.mconfig.MME.PlmnConfig
-	(*MME_TacList)(nil),                         // 42: magma.mconfig.MME.TacList
-	nil,                                         // 43: magma.mconfig.MME.ServiceAreaMapsEntry
-	(*MME_ImeiConfig)(nil),                      // 44: magma.mconfig.MME.ImeiConfig
-	(*SubscriberDB_SubscriptionProfile)(nil),    // 45: magma.mconfig.SubscriberDB.SubscriptionProfile
-	nil,                                         // 46: magma.mconfig.SubscriberDB.SubProfilesEntry
-	(protos.LogLevel)(0),                        // 47: magma.orc8r.LogLevel
+	(*GnbD)(nil),                                // 26: magma.mconfig.GnbD
+	(*LIAgentD)(nil),                            // 27: magma.mconfig.LIAgentD
+	(*NProbeTask)(nil),                          // 28: magma.mconfig.NProbeTask
+	(*DnsD)(nil),                                // 29: magma.mconfig.DnsD
+	(*GatewayDNSConfigRecordsItems)(nil),        // 30: magma.mconfig.GatewayDNSConfigRecordsItems
+	(*AgwD)(nil),                                // 31: magma.mconfig.AgwD
+	(*SctpD)(nil),                               // 32: magma.mconfig.SctpD
+	(*EnodebD_FDDConfig)(nil),                   // 33: magma.mconfig.EnodebD.FDDConfig
+	(*EnodebD_TDDConfig)(nil),                   // 34: magma.mconfig.EnodebD.TDDConfig
+	(*EnodebD_EnodebConfig)(nil),                // 35: magma.mconfig.EnodebD.EnodebConfig
+	nil,                                         // 36: magma.mconfig.EnodebD.EnbConfigsBySerialEntry
+	(*PipelineD_AllowedGrePeer)(nil),            // 37: magma.mconfig.PipelineD.AllowedGrePeer
+	(*PipelineD_IPDRExportDst)(nil),             // 38: magma.mconfig.PipelineD.IPDRExportDst
+	(*PipelineD_LiUes)(nil),                     // 39: magma.mconfig.PipelineD.LiUes
+	(*PipelineD_HEConfig)(nil),                  // 40: magma.mconfig.PipelineD.HEConfig
+	(*MME_ApnCorrectionMap)(nil),                // 41: magma.mconfig.MME.ApnCorrectionMap
+	(*MME_PlmnConfig)(nil),                      // 42: magma.mconfig.MME.PlmnConfig
+	(*MME_TacList)(nil),                         // 43: magma.mconfig.MME.TacList
+	nil,                                         // 44: magma.mconfig.MME.ServiceAreaMapsEntry
+	(*MME_ImeiConfig)(nil),                      // 45: magma.mconfig.MME.ImeiConfig
+	(*SubscriberDB_SubscriptionProfile)(nil),    // 46: magma.mconfig.SubscriberDB.SubscriptionProfile
+	nil,                                         // 47: magma.mconfig.SubscriberDB.SubProfilesEntry
+	(*GnbD_Component)(nil),                      // 48: magma.mconfig.GnbD.Component
+	(protos.LogLevel)(0),                        // 49: magma.orc8r.LogLevel
 }
 var file_lte_protos_mconfig_mconfigs_proto_depIdxs = []int32{
-	47, // 0: magma.mconfig.EnodebD.log_level:type_name -> magma.orc8r.LogLevel
+	49, // 0: magma.mconfig.EnodebD.log_level:type_name -> magma.orc8r.LogLevel
 	0,  // 1: magma.mconfig.EnodebD.csfb_rat:type_name -> magma.mconfig.EnodebD.CSFBRat
-	33, // 2: magma.mconfig.EnodebD.tdd_config:type_name -> magma.mconfig.EnodebD.TDDConfig
-	32, // 3: magma.mconfig.EnodebD.fdd_config:type_name -> magma.mconfig.EnodebD.FDDConfig
-	35, // 4: magma.mconfig.EnodebD.enb_configs_by_serial:type_name -> magma.mconfig.EnodebD.EnbConfigsBySerialEntry
-	47, // 5: magma.mconfig.PipelineD.log_level:type_name -> magma.orc8r.LogLevel
+	34, // 2: magma.mconfig.EnodebD.tdd_config:type_name -> magma.mconfig.EnodebD.TDDConfig
+	33, // 3: magma.mconfig.EnodebD.fdd_config:type_name -> magma.mconfig.EnodebD.FDDConfig
+	36, // 4: magma.mconfig.EnodebD.enb_configs_by_serial:type_name -> magma.mconfig.EnodebD.EnbConfigsBySerialEntry
+	49, // 5: magma.mconfig.PipelineD.log_level:type_name -> magma.orc8r.LogLevel
 	1,  // 6: magma.mconfig.PipelineD.services:type_name -> magma.mconfig.PipelineD.NetworkServices
-	36, // 7: magma.mconfig.PipelineD.allowed_gre_peers:type_name -> magma.mconfig.PipelineD.AllowedGrePeer
-	37, // 8: magma.mconfig.PipelineD.ipdr_export_dst:type_name -> magma.mconfig.PipelineD.IPDRExportDst
-	38, // 9: magma.mconfig.PipelineD.li_ues:type_name -> magma.mconfig.PipelineD.LiUes
-	39, // 10: magma.mconfig.PipelineD.he_config:type_name -> magma.mconfig.PipelineD.HEConfig
-	47, // 11: magma.mconfig.SessionD.log_level:type_name -> magma.orc8r.LogLevel
+	37, // 7: magma.mconfig.PipelineD.allowed_gre_peers:type_name -> magma.mconfig.PipelineD.AllowedGrePeer
+	38, // 8: magma.mconfig.PipelineD.ipdr_export_dst:type_name -> magma.mconfig.PipelineD.IPDRExportDst
+	39, // 9: magma.mconfig.PipelineD.li_ues:type_name -> magma.mconfig.PipelineD.LiUes
+	40, // 10: magma.mconfig.PipelineD.he_config:type_name -> magma.mconfig.PipelineD.HEConfig
+	49, // 11: magma.mconfig.SessionD.log_level:type_name -> magma.orc8r.LogLevel
 	14, // 12: magma.mconfig.SessionD.wallet_exhaust_detection:type_name -> magma.mconfig.WalletExhaustDetection
 	10, // 13: magma.mconfig.SessionD.sentry_config:type_name -> magma.mconfig.SentryConfig
 	5,  // 14: magma.mconfig.WalletExhaustDetection.method:type_name -> magma.mconfig.WalletExhaustDetection.Method
-	47, // 15: magma.mconfig.PolicyDB.log_level:type_name -> magma.orc8r.LogLevel
-	47, // 16: magma.mconfig.RedirectD.log_level:type_name -> magma.orc8r.LogLevel
-	47, // 17: magma.mconfig.MobilityD.log_level:type_name -> magma.orc8r.LogLevel
+	49, // 15: magma.mconfig.PolicyDB.log_level:type_name -> magma.orc8r.LogLevel
+	49, // 16: magma.mconfig.RedirectD.log_level:type_name -> magma.orc8r.LogLevel
+	49, // 17: magma.mconfig.MobilityD.log_level:type_name -> magma.orc8r.LogLevel
 	6,  // 18: magma.mconfig.MobilityD.ip_allocator_type:type_name -> magma.mconfig.MobilityD.IpAllocatorType
-	47, // 19: magma.mconfig.MME.log_level:type_name -> magma.orc8r.LogLevel
+	49, // 19: magma.mconfig.MME.log_level:type_name -> magma.orc8r.LogLevel
 	7,  // 20: magma.mconfig.MME.non_eps_service_control:type_name -> magma.mconfig.MME.NonEPSServiceControl
-	40, // 21: magma.mconfig.MME.apn_correction_map_list:type_name -> magma.mconfig.MME.ApnCorrectionMap
-	41, // 22: magma.mconfig.MME.restricted_plmns:type_name -> magma.mconfig.MME.PlmnConfig
-	43, // 23: magma.mconfig.MME.service_area_maps:type_name -> magma.mconfig.MME.ServiceAreaMapsEntry
+	41, // 21: magma.mconfig.MME.apn_correction_map_list:type_name -> magma.mconfig.MME.ApnCorrectionMap
+	42, // 22: magma.mconfig.MME.restricted_plmns:type_name -> magma.mconfig.MME.PlmnConfig
+	44, // 23: magma.mconfig.MME.service_area_maps:type_name -> magma.mconfig.MME.ServiceAreaMapsEntry
 	19, // 24: magma.mconfig.MME.federated_mode_map:type_name -> magma.mconfig.FederatedModeMap
-	44, // 25: magma.mconfig.MME.restricted_imeis:type_name -> magma.mconfig.MME.ImeiConfig
+	45, // 25: magma.mconfig.MME.restricted_imeis:type_name -> magma.mconfig.MME.ImeiConfig
 	10, // 26: magma.mconfig.MME.sentry_config:type_name -> magma.mconfig.SentryConfig
 	20, // 27: magma.mconfig.FederatedModeMap.mapping:type_name -> magma.mconfig.ModeMapItem
 	8,  // 28: magma.mconfig.ModeMapItem.mode:type_name -> magma.mconfig.ModeMapItem.FederatedMode
-	47, // 29: magma.mconfig.SubscriberDB.log_level:type_name -> magma.orc8r.LogLevel
-	46, // 30: magma.mconfig.SubscriberDB.sub_profiles:type_name -> magma.mconfig.SubscriberDB.SubProfilesEntry
-	47, // 31: magma.mconfig.LighttpD.log_level:type_name -> magma.orc8r.LogLevel
-	47, // 32: magma.mconfig.MonitorD.log_level:type_name -> magma.orc8r.LogLevel
-	47, // 33: magma.mconfig.DPID.log_level:type_name -> magma.orc8r.LogLevel
-	47, // 34: magma.mconfig.ConnectionD.log_level:type_name -> magma.orc8r.LogLevel
-	47, // 35: magma.mconfig.LIAgentD.log_level:type_name -> magma.orc8r.LogLevel
-	27, // 36: magma.mconfig.LIAgentD.nprobe_tasks:type_name -> magma.mconfig.NProbeTask
-	47, // 37: magma.mconfig.DnsD.log_level:type_name -> magma.orc8r.LogLevel
-	29, // 38: magma.mconfig.DnsD.records:type_name -> magma.mconfig.GatewayDNSConfigRecordsItems
-	9,  // 39: magma.mconfig.AgwD.log_level:type_name -> magma.mconfig.AgwD.LogLevel
-	47, // 40: magma.mconfig.SctpD.log_level:type_name -> magma.orc8r.LogLevel
-	34, // 41: magma.mconfig.EnodebD.EnbConfigsBySerialEntry.value:type_name -> magma.mconfig.EnodebD.EnodebConfig
-	2,  // 42: magma.mconfig.PipelineD.HEConfig.encryptionAlgorithm:type_name -> magma.mconfig.PipelineD.HEConfig.EncryptionAlgorithm
-	3,  // 43: magma.mconfig.PipelineD.HEConfig.hashFunction:type_name -> magma.mconfig.PipelineD.HEConfig.HashFunction
-	4,  // 44: magma.mconfig.PipelineD.HEConfig.encodingType:type_name -> magma.mconfig.PipelineD.HEConfig.EncodingType
-	42, // 45: magma.mconfig.MME.ServiceAreaMapsEntry.value:type_name -> magma.mconfig.MME.TacList
-	45, // 46: magma.mconfig.SubscriberDB.SubProfilesEntry.value:type_name -> magma.mconfig.SubscriberDB.SubscriptionProfile
-	47, // [47:47] is the sub-list for method output_type
-	47, // [47:47] is the sub-list for method input_type
-	47, // [47:47] is the sub-list for extension type_name
-	47, // [47:47] is the sub-list for extension extendee
-	0,  // [0:47] is the sub-list for field type_name
+	49, // 29: magma.mconfig.SubscriberDB.log_level:type_name -> magma.orc8r.LogLevel
+	47, // 30: magma.mconfig.SubscriberDB.sub_profiles:type_name -> magma.mconfig.SubscriberDB.SubProfilesEntry
+	49, // 31: magma.mconfig.LighttpD.log_level:type_name -> magma.orc8r.LogLevel
+	49, // 32: magma.mconfig.MonitorD.log_level:type_name -> magma.orc8r.LogLevel
+	49, // 33: magma.mconfig.DPID.log_level:type_name -> magma.orc8r.LogLevel
+	49, // 34: magma.mconfig.ConnectionD.log_level:type_name -> magma.orc8r.LogLevel
+	49, // 35: magma.mconfig.GnbD.log_level:type_name -> magma.orc8r.LogLevel
+	48, // 36: magma.mconfig.GnbD.components:type_name -> magma.mconfig.GnbD.Component
+	49, // 37: magma.mconfig.LIAgentD.log_level:type_name -> magma.orc8r.LogLevel
+	28, // 38: magma.mconfig.LIAgentD.nprobe_tasks:type_name -> magma.mconfig.NProbeTask
+	49, // 39: magma.mconfig.DnsD.log_level:type_name -> magma.orc8r.LogLevel
+	30, // 40: magma.mconfig.DnsD.records:type_name -> magma.mconfig.GatewayDNSConfigRecordsItems
+	9,  // 41: magma.mconfig.AgwD.log_level:type_name -> magma.mconfig.AgwD.LogLevel
+	49, // 42: magma.mconfig.SctpD.log_level:type_name -> magma.orc8r.LogLevel
+	35, // 43: magma.mconfig.EnodebD.EnbConfigsBySerialEntry.value:type_name -> magma.mconfig.EnodebD.EnodebConfig
+	2,  // 44: magma.mconfig.PipelineD.HEConfig.encryptionAlgorithm:type_name -> magma.mconfig.PipelineD.HEConfig.EncryptionAlgorithm
+	3,  // 45: magma.mconfig.PipelineD.HEConfig.hashFunction:type_name -> magma.mconfig.PipelineD.HEConfig.HashFunction
+	4,  // 46: magma.mconfig.PipelineD.HEConfig.encodingType:type_name -> magma.mconfig.PipelineD.HEConfig.EncodingType
+	43, // 47: magma.mconfig.MME.ServiceAreaMapsEntry.value:type_name -> magma.mconfig.MME.TacList
+	46, // 48: magma.mconfig.SubscriberDB.SubProfilesEntry.value:type_name -> magma.mconfig.SubscriberDB.SubscriptionProfile
+	49, // [49:49] is the sub-list for method output_type
+	49, // [49:49] is the sub-list for method input_type
+	49, // [49:49] is the sub-list for extension type_name
+	49, // [49:49] is the sub-list for extension extendee
+	0,  // [0:49] is the sub-list for field type_name
 }
 
 func init() { file_lte_protos_mconfig_mconfigs_proto_init() }
@@ -4362,7 +4491,7 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 			}
 		}
 		file_lte_protos_mconfig_mconfigs_proto_msgTypes[16].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*LIAgentD); i {
+			switch v := v.(*GnbD); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4374,7 +4503,7 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 			}
 		}
 		file_lte_protos_mconfig_mconfigs_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*NProbeTask); i {
+			switch v := v.(*LIAgentD); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4386,7 +4515,7 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 			}
 		}
 		file_lte_protos_mconfig_mconfigs_proto_msgTypes[18].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*DnsD); i {
+			switch v := v.(*NProbeTask); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4398,7 +4527,7 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 			}
 		}
 		file_lte_protos_mconfig_mconfigs_proto_msgTypes[19].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*GatewayDNSConfigRecordsItems); i {
+			switch v := v.(*DnsD); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4410,7 +4539,7 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 			}
 		}
 		file_lte_protos_mconfig_mconfigs_proto_msgTypes[20].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*AgwD); i {
+			switch v := v.(*GatewayDNSConfigRecordsItems); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4422,7 +4551,7 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 			}
 		}
 		file_lte_protos_mconfig_mconfigs_proto_msgTypes[21].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*SctpD); i {
+			switch v := v.(*AgwD); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4434,7 +4563,7 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 			}
 		}
 		file_lte_protos_mconfig_mconfigs_proto_msgTypes[22].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*EnodebD_FDDConfig); i {
+			switch v := v.(*SctpD); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4446,7 +4575,7 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 			}
 		}
 		file_lte_protos_mconfig_mconfigs_proto_msgTypes[23].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*EnodebD_TDDConfig); i {
+			switch v := v.(*EnodebD_FDDConfig); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4458,6 +4587,18 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 			}
 		}
 		file_lte_protos_mconfig_mconfigs_proto_msgTypes[24].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*EnodebD_TDDConfig); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_lte_protos_mconfig_mconfigs_proto_msgTypes[25].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*EnodebD_EnodebConfig); i {
 			case 0:
 				return &v.state
@@ -4469,7 +4610,7 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 				return nil
 			}
 		}
-		file_lte_protos_mconfig_mconfigs_proto_msgTypes[26].Exporter = func(v interface{}, i int) interface{} {
+		file_lte_protos_mconfig_mconfigs_proto_msgTypes[27].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*PipelineD_AllowedGrePeer); i {
 			case 0:
 				return &v.state
@@ -4481,7 +4622,7 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 				return nil
 			}
 		}
-		file_lte_protos_mconfig_mconfigs_proto_msgTypes[27].Exporter = func(v interface{}, i int) interface{} {
+		file_lte_protos_mconfig_mconfigs_proto_msgTypes[28].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*PipelineD_IPDRExportDst); i {
 			case 0:
 				return &v.state
@@ -4493,7 +4634,7 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 				return nil
 			}
 		}
-		file_lte_protos_mconfig_mconfigs_proto_msgTypes[28].Exporter = func(v interface{}, i int) interface{} {
+		file_lte_protos_mconfig_mconfigs_proto_msgTypes[29].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*PipelineD_LiUes); i {
 			case 0:
 				return &v.state
@@ -4505,7 +4646,7 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 				return nil
 			}
 		}
-		file_lte_protos_mconfig_mconfigs_proto_msgTypes[29].Exporter = func(v interface{}, i int) interface{} {
+		file_lte_protos_mconfig_mconfigs_proto_msgTypes[30].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*PipelineD_HEConfig); i {
 			case 0:
 				return &v.state
@@ -4517,7 +4658,7 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 				return nil
 			}
 		}
-		file_lte_protos_mconfig_mconfigs_proto_msgTypes[30].Exporter = func(v interface{}, i int) interface{} {
+		file_lte_protos_mconfig_mconfigs_proto_msgTypes[31].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*MME_ApnCorrectionMap); i {
 			case 0:
 				return &v.state
@@ -4529,7 +4670,7 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 				return nil
 			}
 		}
-		file_lte_protos_mconfig_mconfigs_proto_msgTypes[31].Exporter = func(v interface{}, i int) interface{} {
+		file_lte_protos_mconfig_mconfigs_proto_msgTypes[32].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*MME_PlmnConfig); i {
 			case 0:
 				return &v.state
@@ -4541,7 +4682,7 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 				return nil
 			}
 		}
-		file_lte_protos_mconfig_mconfigs_proto_msgTypes[32].Exporter = func(v interface{}, i int) interface{} {
+		file_lte_protos_mconfig_mconfigs_proto_msgTypes[33].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*MME_TacList); i {
 			case 0:
 				return &v.state
@@ -4553,7 +4694,7 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 				return nil
 			}
 		}
-		file_lte_protos_mconfig_mconfigs_proto_msgTypes[34].Exporter = func(v interface{}, i int) interface{} {
+		file_lte_protos_mconfig_mconfigs_proto_msgTypes[35].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*MME_ImeiConfig); i {
 			case 0:
 				return &v.state
@@ -4565,8 +4706,20 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 				return nil
 			}
 		}
-		file_lte_protos_mconfig_mconfigs_proto_msgTypes[35].Exporter = func(v interface{}, i int) interface{} {
+		file_lte_protos_mconfig_mconfigs_proto_msgTypes[36].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*SubscriberDB_SubscriptionProfile); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_lte_protos_mconfig_mconfigs_proto_msgTypes[38].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*GnbD_Component); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -4584,7 +4737,7 @@ func file_lte_protos_mconfig_mconfigs_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_lte_protos_mconfig_mconfigs_proto_rawDesc,
 			NumEnums:      10,
-			NumMessages:   37,
+			NumMessages:   39,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

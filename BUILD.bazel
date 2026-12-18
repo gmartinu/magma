@@ -41,6 +41,11 @@ alias(
 )
 
 alias(
+    name = "gnbd",
+    actual = "//lte/gateway/c/gnbd/src:gnbd",
+)
+
+alias(
     name = "agw_of",
     actual = "//lte/gateway/c/core:agw_of",
 )

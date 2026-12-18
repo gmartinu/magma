@@ -151,6 +151,7 @@ RUN bazel build  \
   --config=production \
   //lte/gateway/c/sctpd/src:sctpd \
   //lte/gateway/c/connection_tracker/src:connectiond \
+  //lte/gateway/c/gnbd/src:gnbd \
   //lte/gateway/c/li_agent/src:liagentd \
   //lte/gateway/c/session_manager:sessiond \
   //lte/gateway/c/core:agw_of
@@ -261,6 +262,7 @@ COPY --from=builder /usr/local/lib/libaddress_sorting.so /usr/local/lib/
 COPY --from=builder ${MAGMA_ROOT}/bazel-bin/lte/gateway/c/session_manager/sessiond /usr/local/bin/sessiond
 COPY --from=builder ${MAGMA_ROOT}/bazel-bin/lte/gateway/c/sctpd/src/sctpd /usr/local/bin/sctpd
 COPY --from=builder ${MAGMA_ROOT}/bazel-bin/lte/gateway/c/connection_tracker/src/connectiond /usr/local/bin/connectiond
+COPY --from=builder ${MAGMA_ROOT}/bazel-bin/lte/gateway/c/gnbd/src/gnbd /usr/local/bin/gnbd
 COPY --from=builder ${MAGMA_ROOT}/bazel-bin/lte/gateway/c/li_agent/src/liagentd /usr/local/bin/liagentd
 COPY --from=builder ${MAGMA_ROOT}/bazel-bin/lte/gateway/c/core/agw_of /usr/local/bin/oai_mme
 
