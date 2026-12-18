@@ -39,13 +39,24 @@ std::vector<GnbComponent> components_from_mconfig(
     const magma::mconfig::GnbD& mconfig);
 
 /**
+ * Reads the gateway hardware ID from the snowflake file, trimmed. Returns an
+ * empty string when the file cannot be read.
+ */
+std::string read_hardware_id(const std::string& snowflake_path);
+
+/**
  * Turns the Docker view of the configured gNB components into one
  * gnb_component operational state per component.
  */
 class GnbComponents {
  public:
+  /**
+   * State keys are unique per network, not per gateway, so each device ID is
+   * prefixed with hardware_id: RAN hosts running identically named containers
+   * must not overwrite each other's state.
+   */
   GnbComponents(std::shared_ptr<DockerClient> docker,
-                std::vector<GnbComponent> components);
+                std::vector<GnbComponent> components, std::string hardware_id);
 
   service303::States get_operational_states() const;
   std::vector<nlohmann::json> collect() const;
@@ -53,6 +64,7 @@ class GnbComponents {
  private:
   std::shared_ptr<DockerClient> docker_;
   std::vector<GnbComponent> components_;
+  std::string hardware_id_;
 };
 
 nlohmann::json component_state(const GnbComponent& component,

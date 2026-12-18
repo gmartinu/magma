@@ -12,7 +12,9 @@
  */
 #include "lte/gateway/c/gnbd/src/GnbComponents.hpp"
 
+#include <fstream>
 #include <set>
+#include <sstream>
 #include <string>
 #include <utility>
 #include <vector>
@@ -66,9 +68,21 @@ std::vector<GnbComponent> components_from_mconfig(
   return components;
 }
 
+std::string read_hardware_id(const std::string& snowflake_path) {
+  std::ifstream input(snowflake_path);
+  std::stringstream buffer;
+  buffer << input.rdbuf();
+  auto hardware_id = buffer.str();
+  auto end = hardware_id.find_last_not_of(" \t\r\n");
+  return end == std::string::npos ? "" : hardware_id.substr(0, end + 1);
+}
+
 GnbComponents::GnbComponents(std::shared_ptr<DockerClient> docker,
-                             std::vector<GnbComponent> components)
-    : docker_(std::move(docker)), components_(std::move(components)) {}
+                             std::vector<GnbComponent> components,
+                             std::string hardware_id)
+    : docker_(std::move(docker)),
+      components_(std::move(components)),
+      hardware_id_(std::move(hardware_id)) {}
 
 nlohmann::json component_state(const GnbComponent& component,
                                const std::string& state) {
@@ -144,7 +158,8 @@ service303::States GnbComponents::get_operational_states() const {
   for (const auto& state : collect()) {
     states.push_back({
         {"type", GNB_COMPONENT_STATE_TYPE},
-        {"device_id", state["container_name"].get<std::string>()},
+        {"device_id",
+         hardware_id_ + "/" + state["container_name"].get<std::string>()},
         {"value", state.dump()},
     });
   }

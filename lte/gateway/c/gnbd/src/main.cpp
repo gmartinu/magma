@@ -27,6 +27,7 @@
 #define GNBD_SERVICE "gnbd"
 #define GNBD_VERSION "1.0"
 #define DEFAULT_DOCKER_SOCKET "/var/run/docker.sock"
+#define SNOWFLAKE_PATH "/etc/snowflake"
 
 static magma::mconfig::GnbD load_mconfig() {
   magma::mconfig::GnbD mconfig;
@@ -58,8 +59,13 @@ int main(void) {
     MLOG(MWARNING) << "Docker is not reachable at " << socket_path;
   }
 
+  auto hardware_id = magma::lte::read_hardware_id(SNOWFLAKE_PATH);
+  if (hardware_id.empty()) {
+    MLOG(MERROR) << "Cannot read the hardware ID from " << SNOWFLAKE_PATH;
+    return 1;
+  }
   auto components = std::make_shared<magma::lte::GnbComponents>(
-      docker, magma::lte::components_from_mconfig(mconfig));
+      docker, magma::lte::components_from_mconfig(mconfig), hardware_id);
   MLOG(MINFO) << "Starting gnbd, watching " << mconfig.components_size()
               << " gNB components";
 
