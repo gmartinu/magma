@@ -32,7 +32,11 @@ done
 # The gateway identity: a snowflake (hardware ID), a challenge key, the
 # Orc8r root CA, and a throwaway cert for control_proxy's local listener.
 mkdir -p .ran-host/certs
-[[ -s .ran-host/snowflake ]] || uuidgen | tr 'A-Z' 'a-z' > .ran-host/snowflake
+new_uuid() {
+  uuidgen 2>/dev/null || cat /proc/sys/kernel/random/uuid 2>/dev/null ||
+    python3 -c 'import uuid; print(uuid.uuid4())'
+}
+[[ -s .ran-host/snowflake ]] || new_uuid | tr 'A-Z' 'a-z' > .ran-host/snowflake
 cp "$ORC8R_CERTS/rootCA.pem" .ran-host/certs/rootCA.pem
 [[ -s .ran-host/certs/gw_challenge.key ]] ||
   openssl ecparam -name secp384r1 -genkey -noout -out .ran-host/certs/gw_challenge.key
