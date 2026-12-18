@@ -82,6 +82,8 @@ const (
 	ManageGatewayConnectedEnodebsPath = ManageGatewayPath + obsidian.UrlSep + "connected_enodeb_serials"
 	ManageGatewayCellularPoolingPath  = ManageGatewayCellularPath + obsidian.UrlSep + "pooling"
 	ManageGatewayVPNConfigPath        = ManageGatewayPath + obsidian.UrlSep + "vpn"
+	ManageGatewayGnbPath              = ManageGatewayPath + obsidian.UrlSep + "gnb"
+	ListGatewayGnbComponentsPath      = ManageGatewayGnbPath + obsidian.UrlSep + "components"
 
 	Enodebs            = "enodebs"
 	ListEnodebsPath    = ManageNetworkPath + obsidian.UrlSep + Enodebs
@@ -103,6 +105,9 @@ func GetHandlers() []obsidian.Handler {
 		{Path: ManageGatewayPath, Methods: obsidian.DELETE, HandlerFunc: deleteGateway},
 
 		{Path: ManageGatewayStatePath, Methods: obsidian.GET, HandlerFunc: handlers.GetStateHandler},
+		{Path: ManageGatewayGnbPath, Methods: obsidian.GET, HandlerFunc: getGatewayGnbConfig},
+		{Path: ManageGatewayGnbPath, Methods: obsidian.PUT, HandlerFunc: updateGatewayGnbConfig},
+		{Path: ListGatewayGnbComponentsPath, Methods: obsidian.GET, HandlerFunc: listGnbComponentStates},
 
 		{Path: ListEnodebsPath, Methods: obsidian.GET, HandlerFunc: listEnodebs},
 		{Path: ListEnodebsPath, Methods: obsidian.POST, HandlerFunc: createEnodeb},
@@ -247,9 +252,12 @@ func deleteGateway(c echo.Context) error {
 		return nerr
 	}
 
-	var deletes storage.TKs
-	deletes = append(deletes, storage.TK{Type: lte.CellularGatewayEntityType, Key: gid})
+	deletes := storage.TKs{
+		{Type: lte.CellularGatewayEntityType, Key: gid},
+		{Type: lte.GnbGatewayEntityType, Key: gid},
+	}
 
+	// A RAN host gateway has no cellular_gateway entity, only a gnb_gateway.
 	reqCtx := c.Request().Context()
 	gw, err := configurator.LoadEntity(
 		reqCtx,
@@ -257,10 +265,12 @@ func deleteGateway(c echo.Context) error {
 		configurator.EntityLoadCriteria{LoadAssocsFromThis: true},
 		serdes.Entity,
 	)
-	if err != nil {
+	switch {
+	case err == nil:
+		deletes = append(deletes, gw.Associations.Filter(lte.APNResourceEntityType)...)
+	case err != merrors.ErrNotFound:
 		return echo.NewHTTPError(http.StatusInternalServerError, fmt.Sprintf("error loading existing cellular gateway: %v", err))
 	}
-	deletes = append(deletes, gw.Associations.Filter(lte.APNResourceEntityType)...)
 
 	err = handlers.DeleteMagmadGateway(reqCtx, nid, gid, deletes)
 	if err != nil {

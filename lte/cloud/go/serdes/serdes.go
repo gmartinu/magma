@@ -42,6 +42,7 @@ var (
 	State = serdes.State.MustMerge(serde.NewRegistry(
 		state.NewStateSerde(lte.EnodebStateType, &lte_models.EnodebState{}),
 		state.NewStateSerde(lte.ICMPStateType, &subscriberdb_models.IcmpStatus{}),
+		state.NewStateSerde(lte.GnbComponentStateType, &lte_models.GnbComponentState{}),
 
 		// AGW state messages which use arbitrary untyped JSON serdes because
 		// they're defined/used as protos in the AGW codebase

@@ -31,5 +31,6 @@ var (
 		configurator.NewNetworkEntityConfigSerde(lte.CellularEnodebEntityType, &EnodebConfig{}),
 		configurator.NewNetworkEntityConfigSerde(lte.CellularGatewayEntityType, &GatewayCellularConfigs{}),
 		configurator.NewNetworkEntityConfigSerde(lte.CellularGatewayPoolEntityType, &CellularGatewayPoolConfigs{}),
+		configurator.NewNetworkEntityConfigSerde(lte.GnbGatewayEntityType, &GatewayGnbConfigs{}),
 	)
 )

@@ -70,6 +70,7 @@ const (
 	CellularEnodebEntityType          = "cellular_enodeb"
 	CellularGatewayEntityType         = "cellular_gateway"
 	CellularGatewayPoolEntityType     = "cellular_gateway_pool"
+	GnbGatewayEntityType              = "gnb_gateway"
 	PolicyQoSProfileEntityType        = "policy_qos_profile"
 	PolicyRuleEntityType              = "policy"
 	RatingGroupEntityType             = "rating_group"
@@ -94,6 +95,7 @@ const (
 	SPGWStateType              = "SPGW"
 	SubscriberStateType        = "subscriber_state"
 	GatewaySubscriberStateType = "gateway_subscriber_state"
+	GnbComponentStateType      = "gnb_component"
 
 	// MSISDNBlobstoreType etc. denote blob types stored in blobstore tables.
 	MSISDNBlobstoreType = "msisdn"
