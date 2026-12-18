@@ -1,0 +1,100 @@
+---
+# Copyright 2026 The Magma Authors.
+#
+# This source code is licensed under the BSD-style license found in the
+# LICENSE file in the root directory of this source tree.
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# A RAN host as a Magma gateway: control_proxy + magmad + gnbd, next to the
+# OCUDU containers gnbd watches. Run ./setup.sh first. See README.md.
+name: ran-host
+
+x-docker-volumes: &docker_volumes
+  - ../../configs:/etc/magma:ro
+  - ../../../../orc8r/gateway/configs/templates:/etc/magma/templates:ro
+  - ./configs/magmad.yml:/etc/magma/magmad.yml:ro
+  - ./configs/control_proxy.yml:/etc/magma/control_proxy.yml:ro
+  - ./configs/gateway.mconfig:/etc/magma/gateway.mconfig:ro
+  - ./.ran-host/certs:/var/opt/magma/certs
+  - ./.ran-host/snowflake:/etc/snowflake:ro
+  - magma-configs:/var/opt/magma/configs
+  - magma-tmp:/var/opt/magma/tmp
+  - /var/run/docker.sock:/var/run/docker.sock
+
+x-service: &service
+  network_mode: host
+  restart: always
+  extra_hosts:
+    - "controller.magma.test:${ORC8R_IP:-127.0.0.1}"
+    - "bootstrapper-controller.magma.test:${ORC8R_IP:-127.0.0.1}"
+    - "fluentd.magma.test:${ORC8R_IP:-127.0.0.1}"
+  volumes:
+    - ../../configs:/etc/magma:ro
+    - ../../../../orc8r/gateway/configs/templates:/etc/magma/templates:ro
+    - ./configs/magmad.yml:/etc/magma/magmad.yml:ro
+    - ./configs/control_proxy.yml:/etc/magma/control_proxy.yml:ro
+    - ./configs/gateway.mconfig:/etc/magma/gateway.mconfig:ro
+    - ./.ran-host/certs:/var/opt/magma/certs
+    - ./.ran-host/snowflake:/etc/snowflake:ro
+    - magma-configs:/var/opt/magma/configs
+    - magma-tmp:/var/opt/magma/tmp
+  logging:
+    driver: json-file
+    options:
+      max-size: 10mb
+      max-file: "10"
+
+x-python-service: &pyservice
+  <<: *service
+  image: ${AGW_PYTHON_IMAGE:-agw_gateway_python:latest}
+  environment:
+    MAGMA_DEV_MODE: "0"
+
+services:
+  control_proxy:
+    <<: *pyservice
+    container_name: control_proxy
+    healthcheck:
+      test: ["CMD", "nc", "-zv", "localhost", "8443"]
+      interval: 4s
+      timeout: 4s
+      retries: 3
+    command: >
+      sh -c "/usr/local/bin/generate_nghttpx_config.py &&
+             sed -i 's/errorlog-syslog=yes/errorlog-syslog=no/' /var/opt/magma/tmp/nghttpx.conf &&
+             /usr/bin/env nghttpx --conf /var/opt/magma/tmp/nghttpx.conf /var/opt/magma/certs/controller.key /var/opt/magma/certs/controller.crt"
+
+  magmad:
+    <<: *pyservice
+    container_name: magmad
+    healthcheck:
+      test: ["CMD", "nc", "-zv", "localhost", "50052"]
+      interval: 4s
+      timeout: 4s
+      retries: 3
+    # magmad restarts the other services through the Docker socket.
+    volumes: *docker_volumes
+    command: /usr/bin/env python3 -m magma.magmad.main
+
+  # The container name must equal the service name: magmad restarts it by name.
+  gnbd:
+    <<: *service
+    container_name: gnbd
+    image: ${AGW_C_IMAGE:-agw_gateway_c:latest}
+    healthcheck:
+      test: ["CMD", "nc", "-zv", "localhost", "50087"]
+      interval: 4s
+      timeout: 4s
+      retries: 3
+    # gnbd only sends GET requests on the Docker socket.
+    volumes: *docker_volumes
+    command: /usr/local/bin/gnbd
+
+volumes:
+  magma-configs:
+  magma-tmp:
